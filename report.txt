@@ -1,0 +1,39 @@
+FEED PalermoToday: 25 voci
+ERRORE Repubblica Palermo (feed): HTTPError: 403 Client Error: Forbidden for url: https://palermo.repubblica.it/rss/cronaca/rss2.0.xml
+ERRORE Repubblica Palermo (ricerca feed): HTTPError: 403 Client Error: Forbidden for url: https://palermo.repubblica.it/
+FEED Repubblica Palermo: 0 voci
+SEZIONE Palermo: 3 articoli
+FEED MantovaUno: 10 voci
+ERRORE Gazzetta di Mantova (feed): HTTPError: 404 Client Error: Not Found for url: https://www.gazzettadimantova.it/rss
+FEED Gazzetta di Mantova: 0 voci
+SEZIONE Mantova: 2 articoli
+ERRORE Il Post (feed): HTTPError: 403 Client Error: Forbidden for url: https://www.ilpost.it/feed/
+FEED Il Post: 0 voci
+FEED Open: 12 voci
+ERRORE la Repubblica (feed): HTTPError: 403 Client Error: Forbidden for url: https://www.repubblica.it/rss/cronaca/rss2.0.xml
+ERRORE la Repubblica (ricerca feed): HTTPError: 403 Client Error: Forbidden for url: https://www.repubblica.it/
+FEED la Repubblica: 0 voci
+ERRORE il Giornale (feed): HTTPError: 404 Client Error: Not Found for url: https://www.ilgiornale.it/feed.xml
+FEED il Giornale: 0 voci
+SEZIONE Italia: 4 articoli
+FEED RNZ Pacific: 17 voci
+FEED Global Voices Caraibi: 15 voci
+FEED Global Voices Italia: 10 voci
+ERRORE Eurasianet (feed): HTTPError: 404 Client Error: Not Found for url: https://eurasianet.org/feed
+FEED Eurasianet: 0 voci
+SEZIONE Mondo: 0 articoli
+FEED AeroTime: 100 voci
+FEED Simple Flying: 10 voci
+FEED ItaliaVola: 21 voci
+SEZIONE Aviazione: 2 articoli
+FEED BadTaste: 20 voci
+FEED Deadline: 12 voci
+FEED Variety: 10 voci
+SEZIONE Cinema e serie TV: 2 articoli
+FEED VGC: 10 voci
+FEED Eurogamer: 100 voci
+SEZIONE Gaming: 1 articoli
+FEED Ars Technica: 20 voci
+FEED The Register: 50 voci
+SEZIONE Software: 0 articoli
+TOTALE: 14 articoli, 3828 parole, 21 pagine

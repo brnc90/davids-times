@@ -1,14 +1,9 @@
 {
-  "title": "The David Times",
+  "title": "The Branfi Morning Times",
   "date_iso": "2026-12-30",
-  "date_display": "Wednesday, December 30, 2026",
-  "volume": "I",
-  "issue_number": 37,
-  "pages": 61,
-  "articles": 23,
-  "filename": "2026-12-30-The-David-Times.pdf",
+  "date_display": "Mercoled\u00ec 30 dicembre 2026",
+  "filename": "2026-12-30-Branfi-Morning-Times.pdf",
+  "pages": 21,
   "pdf_url": "https://brnc90.github.io/davids-times/latest.pdf",
-  "archive_url": "https://brnc90.github.io/davids-times/issues/2026-12-30-The-David-Times.pdf",
-  "updated_at": "2026-12-30T12:18:07Z",
-  "size_bytes": 4014820
+  "archive_url": "https://brnc90.github.io/davids-times/issues/2026-12-30-Branfi-Morning-Times.pdf"
 }
