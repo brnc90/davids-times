@@ -3,6 +3,7 @@ giornale: "The Branfi Morning Times"
 motto: "Il mondo, prima del caffè"
 pagina: {larghezza_mm: 91, altezza_mm: 123, corpo_pt: 7.6, colonne: 2}
 parole_per_articolo: 260
+testate_per_politica: 3   # la politica passa solo se ne parlano almeno tante testate
 filtro_politica: ["/politica", "governo", "meloni", "schlein", "salvini", "parlamento", "senato", "ministro", "elezioni", "referendum", "partito", "consiglio comunale", "assessore"]
 filtro_gossip: ["gossip", "fidanzat", "divorzi", "red carpet", "outfit", "dating", "girlfriend", "boyfriend", "promo code", "best deals", "oroscopo"]
 
@@ -20,20 +21,30 @@ sezioni:
       - {nome: "MantovaUno", feed: "https://www.mantovauno.it/feed/", sito: "https://www.mantovauno.it/"}
       - {nome: "Gazzetta di Mantova", feed: "https://www.gazzettadimantova.it/rss", sito: "https://www.gazzettadimantova.it/"}
   - titolo: "Italia"
-    articoli: 4
+    articoli: 6
     senza_politica: true
+    per_importanza: true
     fonti:
+      - {nome: "ANSA", feed: "https://www.ansa.it/sito/ansait_rss.xml", sito: "https://www.ansa.it/"}
       - {nome: "Il Post", feed: "https://www.ilpost.it/feed/", sito: "https://www.ilpost.it/"}
       - {nome: "Open", feed: "https://www.open.online/feed/", sito: "https://www.open.online/"}
-      - {nome: "la Repubblica", feed: "https://www.repubblica.it/rss/cronaca/rss2.0.xml", sito: "https://www.repubblica.it/"}
+      - {nome: "la Repubblica", feed: "https://www.repubblica.it/rss/homepage/rss2.0.xml", sito: "https://www.repubblica.it/"}
       - {nome: "il Giornale", feed: "https://www.ilgiornale.it/feed.xml", sito: "https://www.ilgiornale.it/"}
   - titolo: "Mondo"
-    articoli: 4
+    articoli: 6
+    per_importanza: true
+    fonti:
+      - {nome: "ANSA Mondo", feed: "https://www.ansa.it/sito/notizie/mondo/mondo_rss.xml", sito: "https://www.ansa.it/sito/notizie/mondo/"}
+      - {nome: "BBC World", feed: "https://feeds.bbci.co.uk/news/world/rss.xml", sito: "https://www.bbc.com/news/world"}
+      - {nome: "Al Jazeera", feed: "https://www.aljazeera.com/xml/rss/all.xml", sito: "https://www.aljazeera.com/"}
+      - {nome: "France 24", feed: "https://www.france24.com/en/rss", sito: "https://www.france24.com/en/"}
+      - {nome: "DW", feed: "https://rss.dw.com/rdf/rss-en-world", sito: "https://www.dw.com/en/"}
+  - titolo: "Mondo lontano"
+    articoli: 3
     ore: 120
     fonti:
       - {nome: "RNZ Pacific", feed: "https://www.rnz.co.nz/rss/pacific.xml", sito: "https://www.rnz.co.nz/international/pacific-news"}
       - {nome: "Global Voices Caraibi", feed: "https://globalvoices.org/-/world/caribbean/feed/", sito: "https://globalvoices.org/"}
-      - {nome: "Global Voices Italia", feed: "https://it.globalvoices.org/feed/", sito: "https://it.globalvoices.org/"}
       - {nome: "Eurasianet", feed: "https://eurasianet.org/feed", sito: "https://eurasianet.org/"}
   - titolo: "Aviazione"
     articoli: 2

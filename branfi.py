@@ -75,44 +75,72 @@ def testo(url):
     meta = trafilatura.extract_metadata(pagina)
     return [p.strip() for p in t.split("\n") if len(p.strip()) > 40], (meta.image if meta else None)
 
+STOP = set("della delle dello degli dalla nella nelle dopo sono come anche alla alle agli sulla sulle contro ancora perche oggi anni nuovo nuova ecco video foto after with from that this have over says will into about their more".split())
+
+def radici(titolo):
+    return {w[:5] for w in re.findall(r"\w{4,}", titolo.lower()) if w not in STOP}
+
+def simili(a, b):
+    comuni = len(a & b)
+    return comuni >= 3 or (comuni >= 2 and comuni / max(1, min(len(a), len(b))) >= 0.4)
+
+def riassunto(v):
+    grezzo = v["content"][0]["value"] if v.get("content") else v.get("summary", "")
+    return [p.strip() for p in BeautifulSoup(grezzo, "lxml").get_text("\n").split("\n") if len(p.strip()) > 40]
+
 def sezione(sez, cfg, visti):
     ore = sez.get("ore", 36)
-    vietate = (cfg["filtro_politica"] if sez.get("senza_politica") else []) + (cfg["filtro_gossip"] if sez.get("senza_gossip") else [])
-    code = []
+    politica = cfg["filtro_politica"] if sez.get("senza_politica") else []
+    gossip = cfg["filtro_gossip"] if sez.get("senza_gossip") else []
+    code, tutte = [], []
     for fonte in sez["fonti"]:
         lista = []
-        for v in leggi_feed(fonte):
+        for posto, v in enumerate(leggi_feed(fonte)[:60]):
             link, titolo = v.get("link"), BeautifulSoup(v.get("title", ""), "lxml").get_text().strip()
             quando = v.get("published_parsed") or v.get("updated_parsed")
             if not link or not titolo or link in visti:
                 continue
             if quando and time.time() - calendar.timegm(quando) > ore * 3600:
                 continue
-            if any(k in f"{titolo} {link}".lower() for k in vietate):
+            tutto = f"{titolo} {link}".lower()
+            if any(k in tutto for k in gossip):
                 continue
-            lista.append((titolo, link, fonte["nome"]))
+            lista.append({"titolo": titolo, "link": link, "fonte": fonte["nome"], "posto": posto, "radici": radici(titolo),
+                          "riassunto": riassunto(v), "politica": any(k in tutto for k in politica)})
         code.append(lista)
-    scelti, parole_viste = [], []
-    # Un articolo per fonte a turno, così nessuna testata domina.
-    while any(code) and len(scelti) < sez["articoli"]:
-        for lista in code:
-            while lista and len(scelti) < sez["articoli"]:
-                titolo, link, nome = lista.pop(0)
-                chiave = {w for w in re.findall(r"\w{5,}", titolo.lower())}
-                if any(len(chiave & altra) >= 3 for altra in parole_viste):
-                    continue
-                paragrafi, immagine = safe(link, lambda: testo(link), ([], None))
-                if sum(len(p.split()) for p in paragrafi) < 80:
-                    continue
-                brevi = taglia(paragrafi, cfg["parole_per_articolo"])
-                art = {"titolo": titolo, "link": link, "fonte": nome, "testo": brevi, "tagliato": len(brevi) < len(paragrafi), "foto": None}
-                if immagine and not scelti:
-                    art["foto"] = safe("foto", lambda: img_uri(immagine), None)
-                scelti.append(art)
-                parole_viste.append(chiave)
-                visti.add(link)
-                break
-    log(f"SEZIONE {sez['titolo']}: {len(scelti)} articoli")
+        tutte += lista
+    # Importanza = quante testate diverse ne parlano, poi quanto è in alto nel feed.
+    for c in tutte:
+        c["testate"] = len({d["fonte"] for d in tutte if d is c or simili(c["radici"], d["radici"])})
+    minimo = cfg.get("testate_per_politica", 3)
+    ammessa = lambda c: not c["politica"] or c["testate"] >= minimo
+    if sez.get("per_importanza"):
+        ordine = sorted(filter(ammessa, tutte), key=lambda c: (-c["testate"], c["posto"]))
+    else:
+        # Un articolo per fonte a turno, così nessuna testata domina.
+        ordine = []
+        for i in range(max(map(len, code), default=0)):
+            ordine += [l[i] for l in code if i < len(l) and ammessa(l[i])]
+    scelti, gia = [], []
+    for c in ordine:
+        if len(scelti) >= sez["articoli"]:
+            break
+        if c["link"] in visti or any(simili(c["radici"], x) for x in gia):
+            continue
+        paragrafi, immagine = safe(c["link"], lambda: testo(c["link"]), ([], None))
+        if sum(len(p.split()) for p in paragrafi) < 80:
+            paragrafi = c["riassunto"]
+        if sum(len(p.split()) for p in paragrafi) < 30:
+            continue
+        brevi = taglia(paragrafi, cfg["parole_per_articolo"])
+        art = {"titolo": c["titolo"], "link": c["link"], "fonte": c["fonte"], "testo": brevi, "tagliato": len(brevi) < len(paragrafi), "foto": None}
+        if immagine and not scelti:
+            art["foto"] = safe("foto", lambda: img_uri(immagine), None)
+        scelti.append(art)
+        gia.append(c["radici"])
+        visti.add(c["link"])
+        log(f"  [{c['testate']} testate] {c['fonte']}: {c['titolo']}")
+    log(f"SEZIONE {sez['titolo']}: {len(scelti)} articoli su {sez['articoli']}")
     return scelti
 
 # ---------- Geografia e accadde oggi (Wikipedia / Wikidata) ----------
