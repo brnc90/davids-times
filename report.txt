@@ -1,31 +1,30 @@
-VERSIONE 9, generato il 30/12/2026 21:28
+VERSIONE 10, generato il 30/12/2026 21:44
 FEED PalermoToday: 25 voci
 FEED BlogSicilia: 20 voci
-FEED LiveSicilia: 1 voci
+FEED LiveSicilia: 25 voci
   [1 testate] PalermoToday: Mano tesa ai poveri e alla famiglie in difficoltà, a Palermo la Caritas ha assistito oltre 26 mila persone
-  [2 testate] PalermoToday: Stadio, Comune e Palermo Fc firmano la convenzione: trasmessi a Uefa e Figc i documenti per la candidatura a Euro 2032
+  [3 testate] PalermoToday: Stadio, Comune e Palermo Fc firmano la convenzione: trasmessi a Uefa e Figc i documenti per la candidatura a Euro 2032
   SCARTATO (altro luogo) BlogSicilia: Esenzione bollo auto anche in Sicilia: dal 2027 non pagano le vetture fino a 80 kW, prorogato a marzo anche lo “Straccia bollo”
-  SCARTATO (altro luogo) LiveSicilia: Pronto soccorso affollati, la Regione accelera sui vaccini anti Covid
-  [2 testate] PalermoToday: Rapina a mano armata in una pescheria a Partinico: bottino di 6 mila euro
+  SCARTATO (doppione) PalermoToday: Rapina a mano armata in una pescheria a Partinico: bottino di 6 mila euro
   [2 testate] BlogSicilia: Japan Week, a Palermo quasi 20 mila presenze: il testimone passa a Łódź
+  [2 testate] LiveSicilia: Il Capodanno della Rai a Palermo: sul palco Sal Da Vinci e Loredana Bertè
   SCARTATO (altro luogo) PalermoToday: Via Holm, scooter senza targa abbandonato tra i rifiuti
   SCARTATO (altro luogo) PalermoToday: Bollo auto, esenzione pure in Sicilia per le vetture fino a 80 kilowatt: "straccia bollo" prorogato fino al 30 marzo
-  [2 testate] PalermoToday: VIDEO | Selma e Marcella Bella accendono il Politeama, iniziano le prove: a Palermo è già profumo di Capodanno
-  candidati dopo i filtri: 46
+  [2 testate] LiveSicilia: Botti a Palermo, Lagalla firma l’ordinanza: stop fino al 2 gennaio
+  candidati dopo i filtri: 65
 SEZIONE Palermo: 5 articoli su 5
 FEED MantovaUno: 10 voci
 FEED La Voce di Mantova: 10 voci
-FEED Telemantova: 7 voci
 FEED Il Giorno Mantova: 25 voci
   [1 testate] MantovaUno: Mantova, scende in campo l’Esercito: 25 soldati per rafforzare il controllo della città
   [1 testate] La Voce di Mantova: Tre incendi per vendetta: i carabinieri prendono e denunciano il piromane
-  SCARTATO (vecchio o senza data) Telemantova: Segui la diretta di Telemantova
   [1 testate] Il Giorno Mantova: Truffa online, finto medico diagnostica un tumore inesistente a un anziano e gli spilla oltre 5.500 euro
   SCARTATO (altro luogo) MantovaUno: Berlino, media: “Italiano armato di coltello muore dopo conflitto a fuoco con la polizia”
   [1 testate] La Voce di Mantova: Rogo in un allevamento avicolo a Roncoferraro: fiamme e fumo fanno strage di polli
-  SCARTATO (testo non leggibile) Telemantova: https://www.telemantova.it/i-programmi/programmi-di-informazione/servizi/incendio-carrozzeria-di-levata-individuato-un-58enne-accusato-anche-di-altri-roghi-1.13224849
-  [1 testate] Il Giorno Mantova: Incendi in un condominio, in uno studio e in una carrozzeria nel Mantovano: preso presunto piromane
-  candidati dopo i filtri: 52
+  SCARTATO (doppione) Il Giorno Mantova: Incendi in un condominio, in uno studio e in una carrozzeria nel Mantovano: preso presunto piromane
+  SCARTATO (altro luogo) MantovaUno: “Gli esseri umani sono stupidi, l’AI ci mangerà”: il ‘guru’ di Meta esagera e poi si corregge
+  [1 testate] La Voce di Mantova: Campo Scuola Nuvolari, Polo Neolù e Palestra Boni: adeguate le tariffe su richiesta delle società che gestiscono gli impianti comunali
+  candidati dopo i filtri: 45
 SEZIONE Mantova: 5 articoli su 5
 FEED ANSA: 39 voci
 FEED Il Post (Telegram): 85 voci
@@ -35,11 +34,6 @@ FEED il Giornale: 25 voci
 FEED Tgcom24: 30 voci
   il sito non consente la lettura automatica: https://www.agi.it/cronaca/news/2026-12-30/bologna-omicidio-brasiliana-indagini-40733375/
   [3 testate] ANSA: Bologna: Lethicia Willians uccisa a botte e bruciata, indagato il proprietario di casa
-  SCARTATO (testo non leggibile) Tgcom24: https://www.tgcom24.mediaset.it/2026/video/perugia-donne-uccise-in-casa-rintracciato-in-polonia-il-figlio-della-badante_120704498-02k.shtml
-  SCARTATO (testo non leggibile) Tgcom24: https://www.tgcom24.mediaset.it/2026/video/abu-omar-l-ex-imam-e-stato-incarcerato-in-egitto_120703596-02k.shtml
-  SCARTATO (altro luogo) il Giornale: Abu Omar fermato e detenuto in Egitto. Ma per l’ex imam la pena è prescritta
-  SCARTATO (altro luogo) ANSA: Abu Omar, arresto lampo in Egitto ma la pena è prescritta
-  SCARTATO (altro luogo) Il Post (Telegram): Il breve arresto in Egitto di Abu Omar, l’ex imam di Milano rapito nel 2003 dalla CIA
   SCARTATO (altro luogo) Open: «Brandiva un coltello». Così la polizia di Berlino ha ucciso un 32enne di Bergamo
   SCARTATO (altro luogo) Open: Cuba, perché l’attacco di Trump non è servito a nulla. L’intelligence Usa: «Il regime è saldo»
   [3 testate] Open: Il Natale insieme, poi il silenzio e la fuga in Polonia: preso il figlio della badante Alicja, uccisa con l’anziana Egle a Castiglione del Lago
@@ -49,41 +43,54 @@ FEED Tgcom24: 30 voci
   SCARTATO (altro luogo) Open: Meta rinuncia al ricorso contro il Garante della privacy: pagherà 25 milioni per i dati raccolti prima delle elezioni italiane
   SCARTATO (doppione) il Giornale: La 22 enne brasiliana pestata a morte. C’è un indagato a Bologna
   SCARTATO (altro luogo) ANSA: Italiano 32enne muore a Berlino dopo gli spari della polizia
+  SCARTATO (altro luogo) ANSA: Abu Omar, arresto lampo in Egitto ma la pena è prescritta
+  SCARTATO (altro luogo) il Giornale: Abu Omar fermato e detenuto in Egitto. Ma per l’ex imam la pena è prescritta
   SCARTATO (altro luogo) Tgcom24: Morte avvelenate da ricina, un giallo senza fine: "Le indagini proseguono per duplice omicidio"
-  [3 testate] ANSA: Nel 2026 sono 82 le donne uccise in Italia
   SCARTATO (altro luogo) ANSA: Riciclare regali non è più un tabù
   il sito non consente la lettura automatica: https://www.agi.it/cronaca/news/2026-12-30/aggressione-termini-accoltellamento-fermati-40732954/
   [2 testate] Tgcom24: Studente palestinese rapinato e accoltellato a Roma Termini: fermate altre quattro persone
   SCARTATO (altro luogo) ANSA: Patti Smith, a 80 anni è sempre intatta la voglia di creare
   il sito non consente la lettura automatica: https://www.agi.it/cronaca/news/2026-12-30/garante-privacy-sanzione-meta-40731917/
   SCARTATO (altro luogo) AGI Cronaca: È esecutiva la sanzione di 25 milioni di euro a Meta per le violazioni della privacy alla ...
-  SCARTATO (altro luogo) Tgcom24: Serena Mollicone, nuovo fascicolo sulla morte di Santino Tuzi: per la figlia fu omicidio
   il sito non consente la lettura automatica: https://www.agi.it/cronaca/news/2026-12-30/botti-capodanno-sequestri-roma-40731265/
   [2 testate] ANSA: Capodanno da tutto esaurito in italia, allarme botti e fuochi illegali
   il sito non consente la lettura automatica: https://www.agi.it/cronaca/news/2026-12-29/bologna-ragazza-morta-omicidio-40721058/
   SCARTATO (doppione) AGI Cronaca: Bologna: ragazza trovata morta in casa, ipotesi omicidio
   SCARTATO (altro luogo) ANSA: Trump non molla su Cuba: 'Pronto a nuovi raid se servirà'
-  SCARTATO (altro luogo) Il Post (Telegram): Patti Smith in trenta foto
   SCARTATO (altro luogo) ANSA: Gli auguri di Putin a Prodi, ex premier che vuole il dialogo
-  SCARTATO (altro luogo) Il Post (Telegram): Il nuovo leader spirituale del buddismo in Mongolia è un bambino di 11 anni
   SCARTATO (altro luogo) ANSA: Meta alza bandiera bianca, definitiva la multa da 25 milioni del Garante
   SCARTATO (altro luogo) ANSA: Un bambino di 11 anni è il nuovo capo spirituale del buddismo in Mongolia
-  [2 testate] Il Post (Telegram): La bonifica senza fine della pianura Padana
-  candidati dopo i filtri: 171
+  [2 testate] ANSA: Nel 2026 sono 82 le donne uccise in Italia
+  SCARTATO (testo non leggibile) ANSA: https://www.ansa.it/sito/notizie/speciali/ansa-newsroom/2026/12/16/ansa-newsroom-tutte-le-puntate-del-nuovo-approfondimento-dellagenzia_1b79164f-6d5d-4264-944a-7999406d88d0.html
+  SCARTATO (altro luogo) Open: Elettori fuori sede, scade il 31 dicembre la domanda per iscriversi all’elenco: chi può votare e come fare
+  il sito non consente la lettura automatica: https://www.agi.it/cronaca/news/2026-12-30/bimbo-morto-trauma-indagato-minore-40736794/
+  SCARTATO (altro luogo) il Giornale: Tragedia in Brasile, morto il portiere del Santos Diógenes: annegati anche la madre, il figlio di 11 mesi e la tata
+  [1 testate] Tgcom24: Svolta nel caso del bimbo di 6 mesi morto a Napoli: lo zio 15enne accusato dell'omicidio
+  candidati dopo i filtri: 157
 SEZIONE Italia: 6 articoli su 6
-FEED ANSA Mondo: 35 voci
+FEED ANSA Mondo: 37 voci
 FEED BBC World: 29 voci
 FEED Al Jazeera: 25 voci
 FEED France 24: 24 voci
 FEED DW: 13 voci
 FEED ISPI: 99 voci
   [1 testate] ISPI: Ora tocca a Cuba
-  [4 testate] DW: African states condemn US strikes on Cuba
-  [3 testate] BBC World: Russia and Ukraine carry out deadly strikes ahead of new year ceasefire
-  [2 testate] BBC World: Cuba 'will not kneel before the empire', President Díaz-Canel says
+  [3 testate] DW: African states condemn US strikes on Cuba
+  SCARTATO (già 2 sullo stesso paese) BBC World: Cuba 'will not kneel before the empire', President Díaz-Canel says
+  [2 testate] BBC World: Russia and Ukraine carry out deadly strikes ahead of new year ceasefire
   [2 testate] BBC World: Boss of Gucci owner apologises after saying they 'milk' big spenders like cows
   [2 testate] BBC World: Snapchat owner agrees to pay up to $500m in US child safety settlement
-  candidati dopo i filtri: 127
+ERRORE https://www.france24.com/en/americas/20261230-cuban-delcy-rodriguez-why-trump-will-struggle-repeat-his-venezuela-move: HTTPError: 403 Client Error: Forbidden for url: https://www.france24.com/en/americas/20261230-cuban-delcy-rodriguez-why-trump-will-struggle-repeat-his-venezuela-
+  SCARTATO (testo non leggibile) ANSA Mondo: https://www.ansa.it/sito/notizie/mondo/nordamerica/2026/12/30/cremlino-putin-ha-parlato-con-trump-di-possibili-soluzioni-a-cuba_ffe8f972-c170-4883-9705-936ac4e753f6.html
+  SCARTATO (testo non leggibile) ANSA Mondo: https://www.ansa.it/sito/notizie/mondo/europa/2026/12/30/cremlino-putin-ha-parlato-con-trump-di-possibili-soluzioni-a-cuba_ebc992f6-b515-4859-af7e-8d41985e0dcc.html
+  SCARTATO (testo non leggibile) ANSA Mondo: https://www.ansa.it/sito/notizie/mondo/americalatina/2026/12/30/cremlino-putin-ha-parlato-con-trump-di-possibili-soluzioni-a-cuba_dd6749d0-e1e2-45a9-8470-a7e5aa2d0ad0.html
+  SCARTATO (già 2 sullo stesso paese) France 24: Why Trump can't expect a repeat of Venezuela-style regime change in Cuba
+  SCARTATO (già 2 sullo stesso paese) Al Jazeera: Netanyahu denies knowledge of Israel intel-sharing on Iran drones in Cuba
+  SCARTATO (già 2 sullo stesso paese) Al Jazeera: Trump says the US made billions in Venezuela. Is Cuba next?
+ERRORE https://www.france24.com/en/israeli-intelligence-links-iran-to-alleged-cuban-drone-threat-to-us: HTTPError: 403 Client Error: Forbidden for url: https://www.france24.com/en/israeli-intelligence-links-iran-to-alleged-cuban-drone-threat-to-us
+  SCARTATO (già 2 sullo stesso paese) Al Jazeera: Netanyahu denies knowledge of Israel intel-sharing on Iran drones in Cuba
+  [2 testate] DW: Can Iraq's crackdown on Kataib Hezbollah help Lebanon?
+  candidati dopo i filtri: 117
 SEZIONE Mondo: 6 articoli su 6
 FEED RNZ Pacific: 18 voci
 FEED Global Voices Caraibi: 15 voci
@@ -93,12 +100,10 @@ FEED Caribbean National Weekly dalla pagina: 25 voci
   SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3387094/evacuation-orders-lifted-in-hawai-i-after-brush-fire
   [1 testate] Global Voices Caraibi: Shared island, complex history: How Haiti and the Dominican Republic coexist
   [1 testate] Islands Business: Fiji commission calls for accessible referendum information
-  [1 testate] Caribbean National Weekly: Evacuation Flight Leaves Nassau For Cuba To Bring Jamaican Students Home After Further Delays Efforts to evacuate Jamaican students from Cuba moved a step closer to completion on Wednesday,… Read More »
+  [1 testate] Caribbean National Weekly: Evacuation Flight Leaves Nassau For Cuba To Bring Jamaican Students Home After Further Delays
   SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3387012/new-year-honours-recognises-a-lifetime-of-social-work-for-pacific-people
   [1 testate] Islands Business: Fiji warns of jellyfish stings after seven cases in central division
-  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3387013/grateful-to-god-tongan-businessman-humbled-by-new-year-s-honour
-  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3387014/girlboss-nz-founder-recognised-in-nz-honours
-  [1 testate] Caribbean National Weekly: Civil Rights Attorney Benjamin Crump To Headline Lauderhill's MLK Legacy Night In January LAUDERHILL, FL — Renowned civil rights attorney Benjamin Crump will join actress Jo Marie Payton… Read More »
+  [1 testate] Caribbean National Weekly: Guyana’s President Ali Praises Trump’s Regional Leadership, Backs US-Led Dialogue On Cuba
   candidati dopo i filtri: 56
 SEZIONE Mondo lontano: 5 articoli su 5
 FEED AeroTime: 100 voci
@@ -117,10 +122,10 @@ FEED Deadline: 12 voci
 FEED Variety: 10 voci
 FEED The Hollywood Reporter: 10 voci
 FEED Hollywood Reporter TV: 10 voci
-  [1 testate] BadTaste: Poveri noi come finisce? La festa conclusiva svela cosa conta davvero nella vita
+  [1 testate] BadTaste: Sting come finisce? La verità sul ragno gigante e un finale che lascia tutto in sospeso
   [2 testate] Deadline: Box Office In 2027 Will Ease From This Year’s Post-Covid High, But Don’t Blame It All On The Paramount-WB Merger
   [1 testate] Variety: ‘Pendulum’ Review: Joseph Gordon-Levitt and Phoebe Dynevor Go on a New Age Retreat in a Sinister Cult Thriller
-  [3 testate] The Hollywood Reporter: Sidney Kimmel, Fashion Mogul Turned Film Financier and Producer, Dies at 98
+  [2 testate] The Hollywood Reporter: ‘Dune: Part Three’ Hits $400M Globally at Faster Pace Than Second Movie
   [1 testate] Hollywood Reporter TV: The 28 Most Anticipated TV Shows of 2027
   candidati dopo i filtri: 60
 SEZIONE Cinema e serie TV: 5 articoli su 5
@@ -138,23 +143,21 @@ FEED The Games Machine: 25 voci
   candidati dopo i filtri: 70
 SEZIONE Gaming: 3 articoli su 3
 FEED Ars Technica: 20 voci
-ERRORE The Register (feed): HTTPError: 403 Client Error: Forbidden for url: https://www.theregister.com/software/headlines.atom
-FEED The Register: 0 voci
 FEED Hacker News: 30 voci
 FEED LWN: 15 voci
 FEED Phoronix: 32 voci
 FEED OSnews: 16 voci
 FEED Punto Informatico: 20 voci
+ERRORE foto: MissingSchema: Invalid URL '/assets/img/logo-new.webp': No scheme supplied. Perhaps you meant https:///assets/img/logo-new.webp?
+  [1 testate] Hacker News: Ladybird is now available for Windows
   [1 testate] LWN: Three stable kernels for Wednesday
   [1 testate] Phoronix: Open-Source Nouveau + NVK Around 60% The Performance Of NVIDIA's Driver For 2026
-ERRORE https://www.osnews.com/story/147308/orange-fm-an-fm-radio-cartridge-for-the-game-boy/: HTTPError: 403 Client Error: Forbidden for url: https://www.osnews.com/story/147308/orange-fm-an-fm-radio-cartridge-for-the-game-boy/
-  [1 testate] OSnews: Orange FM: an FM radio cartridge for the Game Boy
   candidati dopo i filtri: 63
 SEZIONE Software: 3 articoli su 3
 DAL POST: 8 notizie
 ATLANTE Ittoqqortoormiit: mappa sì, scheda no
 ATLANTE Northwest Angle: mappa sì, scheda no
 ATLANTE Aeroporto di Lukla: mappa sì, scheda sì
-COMPLEANNI: 0 candidati
-COMPLEANNI: 0 scelti, 0 italiani
-TOTALE: 43 articoli, 10975 parole, 52 pagine
+COMPLEANNI: 77 candidati
+ERRORE compleanni: HTTPError: 429 Client Error: Too Many Requests for url: https://it.wikipedia.org/w/api.php?action=query&format=json&titles=Nati+nel+1924%7CNati+nel+1927%7CNati+n
+TOTALE: 43 articoli, 11130 parole, 54 pagine
