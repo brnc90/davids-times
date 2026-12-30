@@ -11,6 +11,7 @@ filtro_gossip: ["grande fratello", "gf vip", "isola dei famosi", "temptation isl
 
 sezioni:
   - titolo: "Palermo"
+    locale: true
     articoli: 5
     senza_politica: true
     ore: 48
@@ -19,8 +20,9 @@ sezioni:
     fonti:
       - {nome: "PalermoToday", feed: "https://www.palermotoday.it/rss", sito: "https://www.palermotoday.it/"}
       - {nome: "BlogSicilia", feed: "https://www.blogsicilia.it/palermo/feed/", sito: "https://www.blogsicilia.it/palermo/"}
-      - {nome: "LiveSicilia", feed: "https://livesicilia.it/feed/", sito: "https://livesicilia.it/palermo/"}
+      - {nome: "LiveSicilia", pagina: "https://livesicilia.it/palermo/"}
   - titolo: "Mantova"
+    locale: true
     articoli: 5
     senza_politica: true
     ore: 72
@@ -28,7 +30,6 @@ sezioni:
     fonti:
       - {nome: "MantovaUno", feed: "https://www.mantovauno.it/feed/", sito: "https://www.mantovauno.it/"}
       - {nome: "La Voce di Mantova", feed: "https://www.vocedimantova.it/feed/", sito: "https://www.vocedimantova.it/"}
-      - {nome: "Telemantova", pagina: "https://www.telemantova.it/"}
       - {nome: "Il Giorno Mantova", pagina: "https://www.ilgiorno.it/mantova/cronaca", percorso: "/mantova/"}
   - titolo: "Italia"
     articoli: 6
@@ -45,6 +46,7 @@ sezioni:
       - {nome: "il Giornale", pagina: "https://www.ilgiornale.it/", percorso: "/news/"}
       - {nome: "Tgcom24", feed: "https://www.tgcom24.mediaset.it/rss/cronaca.xml", sito: "https://www.tgcom24.mediaset.it/cronaca/"}
   - titolo: "Mondo"
+    temi: ["cuba", "russ|ukrain|ucrain", "israe|gaza|netanyahu|palestin", "iran", "chin|cina", "venezuel", "sudan"]
     articoli: 6
     per_importanza: true
     garantita: "ISPI"
@@ -56,9 +58,10 @@ sezioni:
       - {nome: "DW", feed: "https://rss.dw.com/rdf/rss-en-world", sito: "https://www.dw.com/en/"}
       - {nome: "ISPI", telegram: "ispionline", dominio: "ispionline.it", ore: 96}
   - titolo: "Mondo lontano"
+    escludi_inizio: ["florida", "lauderhill", "miramar", "broward", "miami"]
     articoli: 5
     luoghi: ["pacific", "pacifico", "caraib", "caribbean", "fiji", "figi", "samoa", "tonga", "vanuatu", "kiribati", "tuvalu", "nauru", "palau", "marshall", "micronesia", "solomon", "salomone", "papua", "bougainville", "new caledonia", "nuova caledonia", "polynesia", "polinesia", "tahiti", "cook islands", "isole cook", "niue", "tokelau", "wallis", "pitcairn", "guam", "mariana", "norfolk", "rapa nui", "jamaica", "giamaica", "haiti", "cuba", "dominica", "barbados", "trinidad", "tobago", "bahamas", "grenada", "saint lucia", "st\\\\.? lucia", "santa lucia", "st\\\\.? vincent", "antigua", "barbuda", "st\\\\.? kitts", "nevis", "anguilla", "montserrat", "aruba", "cura[cç]ao", "bonaire", "sint maarten", "cayman", "turks and caicos", "virgin islands", "isole vergini", "bermuda", "martinique", "martinica", "guadeloupe", "guadalupa", "puerto rico", "porto ?rico", "falkland", "st\\\\.? helena", "sant'elena", "tristan", "seychelles", "mauritius", "comoros", "comore", "maldiv", "socotra", "greenland", "groenlandia", "faroe", "far[oø]er", "svalbard"]
-    escludi_titolo: ["florida", "miami", "broward", "new york", "toronto", "london", "diaspora"]
+    escludi_titolo: ["florida", "miami", "lauderhill", "miramar", "orlando", "broward", "new york", "toronto", "london", "diaspora"]
     ore: 240
     max_per_fonte: 2
     max_per_luogo: 2
@@ -100,7 +103,6 @@ sezioni:
     articoli: 3
     fonti:
       - {nome: "Ars Technica", feed: "https://feeds.arstechnica.com/arstechnica/technology-lab", sito: "https://arstechnica.com/"}
-      - {nome: "The Register", feed: "https://www.theregister.com/software/headlines.atom", sito: "https://www.theregister.com/"}
       - {nome: "Hacker News", feed: "https://news.ycombinator.com/rss", sito: "https://news.ycombinator.com/"}
       - {nome: "LWN", feed: "https://lwn.net/headlines/rss", sito: "https://lwn.net/"}
       - {nome: "Phoronix", feed: "https://www.phoronix.com/rss.php", sito: "https://www.phoronix.com/"}
