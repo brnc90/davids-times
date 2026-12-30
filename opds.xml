@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:davids-times:catalog</id>
+  <title>The David Times</title>
+  <subtitle>All David’s News That’s Fit to Read</subtitle>
+  <updated>2026-12-30T12:18:07Z</updated>
+  <author><name>The David Times</name></author>
+  <link rel="self" href="https://brnc90.github.io/davids-times/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start" href="https://brnc90.github.io/davids-times/opds.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <entry>
+    <title>The David Times - 12/30/2026 (Latest)</title>
+    <id>urn:davids-times:issue:2026-12-30</id>
+    <updated>2026-12-30T12:18:07Z</updated>
+    <author><name>The David Times</name></author>
+    <summary>Wednesday, December 30, 2026 · 61 pages · 23 articles</summary>
+    <link rel="http://opds-spec.org/acquisition" href="https://brnc90.github.io/davids-times/issues/2026-12-30-The-David-Times.pdf" type="application/pdf" length="4014820"/>
+  </entry>
+</feed>
