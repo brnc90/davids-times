@@ -55,7 +55,56 @@ def img_uri(url, lato=420, grigio=True):
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 # ---------- Notizie ----------
+_TG = {}
+
+def telegram(canale, pagine=5):
+    """Titoli e anteprime dalla pagina pubblica di un canale Telegram. Non visita il sito degli articoli."""
+    if canale in _TG:
+        return _TG[canale]
+    voci, prima = {}, None
+    for _ in range(pagine):
+        zuppa = BeautifulSoup(get(f"https://t.me/s/{canale}", params={"before": prima} if prima else None).text, "lxml")
+        messaggi = zuppa.select(".tgme_widget_message")
+        if not messaggi:
+            break
+        for m in messaggi:
+            box, ora = m.select_one("a.tgme_widget_message_link_preview"), m.select_one("a.tgme_widget_message_date time")
+            if not box or not ora:
+                continue
+            titolo, anteprima = box.select_one(".link_preview_title"), box.select_one(".link_preview_description")
+            link = box.get("href", "").split("?")[0]
+            if not titolo or "ilpost.it/" not in link or any(x in link for x in ("/episodes/", "prime-pagine", "peanuts")):
+                continue
+            voci[link] = {"title": titolo.get_text(" ", strip=True), "link": link,
+                          "summary": anteprima.get_text(" ", strip=True) if anteprima else "",
+                          "published_parsed": datetime.fromisoformat(ora["datetime"]).utctimetuple()}
+        numero = messaggi[0].get("data-post", "/").split("/")[-1]
+        if not numero.isdigit():
+            break
+        prima = numero
+    _TG[canale] = sorted(voci.values(), key=lambda v: v["published_parsed"], reverse=True)
+    return _TG[canale]
+
+def dal_post(cfg, visti):
+    """Riquadro con titolo e anteprima delle ultime notizie, per quelle non già nel giornale."""
+    vietate = cfg["filtro_politica"] + cfg["filtro_gossip"]
+    righe = []
+    for v in telegram(cfg["canale_post"]):
+        if time.time() - calendar.timegm(v["published_parsed"]) > 24 * 3600 or v["link"] in visti:
+            continue
+        if any(k in f"{v['title']} {v['link']}".lower() for k in vietate):
+            continue
+        righe.append(f"<h3>{E(v['title'])}</h3><p>{E(v['summary'])}</p>")
+        if len(righe) == cfg.get("notizie_post", 8):
+            break
+    log(f"DAL POST: {len(righe)} notizie")
+    return "<article>" + "".join(righe) + "</article>" if righe else ""
+
 def leggi_feed(fonte):
+    if fonte.get("telegram"):
+        voci = safe(fonte["nome"] + " (Telegram)", lambda: telegram(fonte["telegram"]), [])
+        log(f"FEED {fonte['nome']}: {len(voci)} voci")
+        return voci
     voci = safe(fonte["nome"] + " (feed)", lambda: feedparser.parse(get(fonte["feed"]).content).entries, [])
     if not voci and fonte.get("sito"):
         def scopri():
@@ -106,7 +155,7 @@ def sezione(sez, cfg, visti):
             if any(k in tutto for k in gossip):
                 continue
             lista.append({"titolo": titolo, "link": link, "fonte": fonte["nome"], "posto": posto, "radici": radici(titolo),
-                          "riassunto": riassunto(v), "politica": any(k in tutto for k in politica)})
+                          "riassunto": riassunto(v), "solo_titolo": bool(fonte.get("telegram")), "politica": any(k in tutto for k in politica)})
         code.append(lista)
         tutte += lista
     # Importanza = quante testate diverse ne parlano, poi quanto è in alto nel feed.
@@ -125,12 +174,13 @@ def sezione(sez, cfg, visti):
     for c in ordine:
         if len(scelti) >= sez["articoli"]:
             break
-        if c["link"] in visti or any(simili(c["radici"], x) for x in gia):
+        if c["solo_titolo"] or c["link"] in visti or any(simili(c["radici"], x) for x in gia):
             continue
         paragrafi, immagine = safe(c["link"], lambda: testo(c["link"]), ([], None))
         if sum(len(p.split()) for p in paragrafi) < 80:
             paragrafi = c["riassunto"]
         if sum(len(p.split()) for p in paragrafi) < 30:
+            log(f"  SCARTATO (testo non leggibile) {c['fonte']}: {c['link']}")
             continue
         brevi = taglia(paragrafi, cfg["parole_per_articolo"])
         art = {"titolo": c["titolo"], "link": c["link"], "fonte": c["fonte"], "testo": brevi, "tagliato": len(brevi) < len(paragrafi), "foto": None}
@@ -140,6 +190,7 @@ def sezione(sez, cfg, visti):
         gia.append(c["radici"])
         visti.add(c["link"])
         log(f"  [{c['testate']} testate] {c['fonte']}: {c['titolo']}")
+    log(f"  candidati dopo i filtri: {len(tutte)}")
     log(f"SEZIONE {sez['titolo']}: {len(scelti)} articoli su {sez['articoli']}")
     return scelti
 
@@ -235,7 +286,7 @@ def font_css():
         return f"url(data:font/woff2;base64,{base64.b64encode(f.read_bytes()).decode()})" if f.exists() else m.group(0)
     return re.sub(r"url\(([^)]+\.woff2['\"]?)\)", sost, (cartella / "fonts.css").read_text())
 
-def componi(cfg, data_lunga, notizie, atlante, oggi_storia, soluzione):
+def componi(cfg, data_lunga, notizie, atlante, oggi_storia, soluzione, post=""):
     pg = cfg["pagina"]
     css = f"""{font_css()}
     body{{margin:0;font:{pg['corpo_pt']}pt/1.28 'Newsreader',Georgia,serif;color:#000}}
@@ -251,7 +302,12 @@ def componi(cfg, data_lunga, notizie, atlante, oggi_storia, soluzione):
     ul{{margin:0;padding-left:3mm}} li{{margin-bottom:1mm}} .brevi{{margin-bottom:1.3mm}} .brevi h3{{font-size:8pt;margin:0}} .brevi .occhio{{margin-bottom:.4mm}} .indice+.cols{{break-before:page}}"""
     brevi = "".join(f'<article class="brevi"><div class="occhio">{E(s)}</div><h3>{E(a[0]["titolo"])}</h3></article>' for s, a in notizie if a)
     corpo = f'<header><h1>{E(cfg["giornale"])}</h1><div class="data">{E(data_lunga)} · {E(cfg["motto"])}</div></header><div class="indice">{brevi}</div>'
-    blocchi = [(s, "".join(articolo(x) for x in a)) for s, a in notizie] + [("Atlante del giorno", atlante), ("Accadde oggi", oggi_storia + soluzione)]
+    blocchi = []
+    for s, a in notizie:
+        blocchi.append((s, "".join(articolo(x) for x in a)))
+        if s == "Italia":
+            blocchi.append(("Dal Post", post))
+    blocchi += [("Atlante del giorno", atlante), ("Accadde oggi", oggi_storia + soluzione)]
     titoli = []
     for titolo, contenuto in blocchi:
         if contenuto:
@@ -328,7 +384,9 @@ def main():
     vecchio = {k: v for k, v in vecchio.items() if isinstance(v, int) and 0 < giorno - v < 7} if isinstance(vecchio, dict) else {}
     visti = set(vecchio)
 
+    log(f"VERSIONE 4, generato il {oggi:%d/%m/%Y %H:%M}")
     notizie = [(s["titolo"], sezione(s, cfg, visti)) for s in cfg["sezioni"]]
+    post = safe("Dal Post", lambda: dal_post(cfg, visti), "")
     pag = safe("pagina del giorno", lambda: pagina_del_giorno(oggi), {})
     nazionali = safe("feste", lambda: feste(pag), [])
     atlante = ""
@@ -349,7 +407,7 @@ def main():
     totale = sum(len(a) for _, a in notizie)
     if not totale:
         raise SystemExit("Nessun articolo scaricato: non pubblico un giornale vuoto.\n" + "\n".join(REPORT))
-    pagina, titoli = componi(cfg, data_lunga, notizie, atlante, eventi, soluzione)
+    pagina, titoli = componi(cfg, data_lunga, notizie, atlante, eventi, soluzione, post)
     pdf = Path("output/latest.pdf")
     pagine = stampa(pagina, titoli, pdf)
     parole = len(BeautifulSoup(pagina.split("<body>")[1], "lxml").get_text(" ").split())
