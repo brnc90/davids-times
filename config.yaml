@@ -21,13 +21,15 @@ sezioni:
       - {nome: "BlogSicilia", feed: "https://www.blogsicilia.it/palermo/feed/", sito: "https://www.blogsicilia.it/palermo/"}
       - {nome: "Giornale di Sicilia", feed: "https://gds.it/feed/", sito: "https://palermo.gds.it/"}
   - titolo: "Mantova"
-    articoli: 4
+    articoli: 5
     senza_politica: true
     ore: 72
     luoghi: ["mantov", "suzzara", "viadana", "castiglione delle stiviere", "curtatone", "borgo virgilio", "ostiglia", "goito", "asola", "marmirolo", "sermide", "poggio rusco", "volta mantovana", "roverbella"]
     fonti:
       - {nome: "MantovaUno", feed: "https://www.mantovauno.it/feed/", sito: "https://www.mantovauno.it/"}
       - {nome: "La Voce di Mantova", feed: "https://www.vocedimantova.it/feed/", sito: "https://www.vocedimantova.it/"}
+      - {nome: "Telemantova", pagina: "https://www.telemantova.it/"}
+      - {nome: "Il Giorno Mantova", pagina: "https://www.ilgiorno.it/mantova/cronaca", percorso: "/mantova/"}
   - titolo: "Italia"
     articoli: 6
     senza_politica: true
@@ -41,21 +43,28 @@ sezioni:
       - {nome: "Open", feed: "https://www.open.online/feed/", sito: "https://www.open.online/"}
       - {nome: "AGI Cronaca", feed: "https://www.agi.it/cronaca/rss", sito: "https://www.agi.it/"}
       - {nome: "il Giornale", feed: "https://www.ilgiornale.it/rss.xml", sito: "https://www.ilgiornale.it/"}
+      - {nome: "Tgcom24", feed: "https://www.tgcom24.mediaset.it/rss/cronaca.xml", sito: "https://www.tgcom24.mediaset.it/cronaca/"}
   - titolo: "Mondo"
     articoli: 6
     per_importanza: true
+    garantita: "ISPI"
     fonti:
       - {nome: "ANSA Mondo", feed: "https://www.ansa.it/sito/notizie/mondo/mondo_rss.xml", sito: "https://www.ansa.it/sito/notizie/mondo/"}
       - {nome: "BBC World", feed: "https://feeds.bbci.co.uk/news/world/rss.xml", sito: "https://www.bbc.com/news/world"}
       - {nome: "Al Jazeera", feed: "https://www.aljazeera.com/xml/rss/all.xml", sito: "https://www.aljazeera.com/"}
       - {nome: "France 24", feed: "https://www.france24.com/en/rss", sito: "https://www.france24.com/en/"}
       - {nome: "DW", feed: "https://rss.dw.com/rdf/rss-en-world", sito: "https://www.dw.com/en/"}
+      - {nome: "ISPI", telegram: "ispionline", dominio: "ispionline.it"}
   - titolo: "Mondo lontano"
-    articoli: 3
+    articoli: 5
     ore: 120
+    luoghi: ["pacific", "pacifico", "caraib", "caribbean", "fiji", "figi", "samoa", "tonga", "vanuatu", "kiribati", "tuvalu", "nauru", "palau", "marshall", "micronesia", "solomon", "salomone", "papua", "bougainville", "new caledonia", "nuova caledonia", "polynesia", "polinesia", "tahiti", "cook islands", "isole cook", "niue", "tokelau", "wallis", "pitcairn", "guam", "mariana", "norfolk", "rapa nui", "jamaica", "giamaica", "haiti", "cuba", "dominica", "barbados", "trinidad", "tobago", "bahamas", "grenada", "saint lucia", "st\\\\.? lucia", "santa lucia", "st\\\\.? vincent", "antigua", "barbuda", "st\\\\.? kitts", "nevis", "anguilla", "montserrat", "aruba", "cura[cç]ao", "bonaire", "sint maarten", "cayman", "turks and caicos", "virgin islands", "isole vergini", "bermuda", "martinique", "martinica", "guadeloupe", "guadalupa", "puerto rico", "porto ?rico", "falkland", "st\\\\.? helena", "sant'elena", "tristan", "seychelles", "mauritius", "comoros", "comore", "maldiv", "socotra", "greenland", "groenlandia", "faroe", "far[oø]er", "svalbard"]
+    escludi_titolo: ["florida", "miami", "broward", "new york", "toronto", "london", "diaspora"]
     fonti:
       - {nome: "RNZ Pacific", feed: "https://www.rnz.co.nz/rss/pacific.xml", sito: "https://www.rnz.co.nz/international/pacific-news"}
       - {nome: "Global Voices Caraibi", feed: "https://globalvoices.org/-/world/caribbean/feed/", sito: "https://globalvoices.org/"}
+      - {nome: "Islands Business", feed: "https://islandsbusiness.com/feed/", sito: "https://islandsbusiness.com/"}
+      - {nome: "Caribbean National Weekly", feed: "https://www.caribbeannationalweekly.com/feed/", sito: "https://www.caribbeannationalweekly.com/"}
   - titolo: "Aviazione"
     articoli: 5
     ore: 72
@@ -63,6 +72,7 @@ sezioni:
       - {nome: "AeroTime", feed: "https://www.aerotime.aero/feed", sito: "https://www.aerotime.aero/"}
       - {nome: "Simple Flying", feed: "https://simpleflying.com/feed/", sito: "https://simpleflying.com/"}
       - {nome: "ItaliaVola", feed: "https://www.italiavola.com/feed/", sito: "https://www.italiavola.com/"}
+      - {nome: "Leeham News", feed: "https://leehamnews.com/feed/", sito: "https://leehamnews.com/"}
   - titolo: "Cinema e serie TV"
     articoli: 5
     senza_gossip: true
@@ -71,18 +81,29 @@ sezioni:
       - {nome: "BadTaste", feed: "https://www.badtaste.it/feed/", sito: "https://www.badtaste.it/"}
       - {nome: "Deadline", feed: "https://deadline.com/feed/", sito: "https://deadline.com/"}
       - {nome: "Variety", feed: "https://variety.com/v/film/feed/", sito: "https://variety.com/"}
+      - {nome: "The Hollywood Reporter", feed: "https://www.hollywoodreporter.com/c/movies/feed/", sito: "https://www.hollywoodreporter.com/"}
+      - {nome: "Hollywood Reporter TV", feed: "https://www.hollywoodreporter.com/c/tv/feed/", sito: "https://www.hollywoodreporter.com/"}
   - titolo: "Gaming"
-    articoli: 1
+    articoli: 3
     senza_gossip: true
     fonti:
       - {nome: "VGC", feed: "https://www.videogameschronicle.com/feed/", sito: "https://www.videogameschronicle.com/"}
       - {nome: "Eurogamer", feed: "https://www.eurogamer.net/feed", sito: "https://www.eurogamer.net/"}
+      - {nome: "Rock Paper Shotgun", feed: "https://www.rockpapershotgun.com/feed/news", sito: "https://www.rockpapershotgun.com/"}
+      - {nome: "PC Gamer", feed: "https://www.pcgamer.com/rss/", sito: "https://www.pcgamer.com/"}
+      - {nome: "Gematsu", feed: "https://www.gematsu.com/feed", sito: "https://www.gematsu.com/"}
+      - {nome: "GamesRadar+", feed: "https://www.gamesradar.com/rss/", sito: "https://www.gamesradar.com/"}
+      - {nome: "The Games Machine", feed: "https://www.thegamesmachine.it/feed/", sito: "https://www.thegamesmachine.it/"}
   - titolo: "Software"
-    articoli: 1
+    articoli: 3
     fonti:
       - {nome: "Ars Technica", feed: "https://feeds.arstechnica.com/arstechnica/technology-lab", sito: "https://arstechnica.com/"}
       - {nome: "The Register", feed: "https://www.theregister.com/software/headlines.atom", sito: "https://www.theregister.com/"}
-
+      - {nome: "Hacker News", feed: "https://news.ycombinator.com/rss", sito: "https://news.ycombinator.com/"}
+      - {nome: "LWN", feed: "https://lwn.net/headlines/rss", sito: "https://lwn.net/"}
+      - {nome: "Phoronix", feed: "https://www.phoronix.com/rss.php", sito: "https://www.phoronix.com/"}
+      - {nome: "OSnews", feed: "https://www.osnews.com/feed/", sito: "https://www.osnews.com/"}
+      - {nome: "Punto Informatico", feed: "https://www.punto-informatico.it/feed/", sito: "https://www.punto-informatico.it/"}
 # Voci cercate su Wikipedia; ne esce una per rubrica al giorno, a rotazione.
 luoghi_remoti: [Tristan da Cunha, Isole Pitcairn, Tokelau, Isole Chatham, Kerguelen, Socotra, Longyearbyen, Niue, Isola di Sant'Elena, Saint-Pierre e Miquelon, Wallis e Futuna, Isola di Pasqua, Ittoqqortoormiit, Foula, Barbuda, Saba (isola), Isola Norfolk, Isole Cocos e Keeling, Nauru, Tuvalu, Rodrigues, Fernando de Noronha, Isole Diomede, Oymyakon]
 confini_strani: [Baarle-Hertog, Büsingen am Hochrhein, Campione d'Italia, Llívia, Point Roberts, Bir Tawil, Isola dei Fagiani, Oecusse, Nakhchivan, Exclave di Kaliningrad, Northwest Angle, Kleinwalsertal, Jungholz, Märket, Ceuta, Melilla, Cabinda, Madha, Dahagram-Angarpota, Vennbahn, Isola di Hans, Corridoio di Wakhan]

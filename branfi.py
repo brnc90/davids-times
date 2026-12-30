@@ -1,13 +1,14 @@
 """The Branfi Morning Times: genera PDF, latest.json e catalogo OPDS."""
-import argparse, base64, calendar, hashlib, html, io, json, re, shutil, time
-from datetime import datetime, timezone
+import argparse, base64, calendar, hashlib, html, io, json, math, re, shutil, time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, urljoin, urlparse
+from urllib.robotparser import RobotFileParser
 from zoneinfo import ZoneInfo
 
 import feedparser, requests, trafilatura, yaml
 from bs4 import BeautifulSoup
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 
@@ -57,7 +58,7 @@ def img_uri(url, lato=420, grigio=True):
 # ---------- Notizie ----------
 _TG = {}
 
-def telegram(canale, pagine=5):
+def telegram(canale, dominio="ilpost.it", pagine=5):
     """Titoli e anteprime dalla pagina pubblica di un canale Telegram. Non visita il sito degli articoli."""
     if canale in _TG:
         return _TG[canale]
@@ -68,15 +69,26 @@ def telegram(canale, pagine=5):
         if not messaggi:
             break
         for m in messaggi:
-            box, ora = m.select_one("a.tgme_widget_message_link_preview"), m.select_one("a.tgme_widget_message_date time")
-            if not box or not ora:
+            ora = m.select_one("a.tgme_widget_message_date time")
+            box = m.select_one("a.tgme_widget_message_link_preview")
+            corpo = m.select_one(".tgme_widget_message_text")
+            collegamenti = ([box] if box else []) + (corpo.find_all("a", href=True) if corpo else [])
+            link = next((x.get("href", "") for x in collegamenti
+                         if re.match(r"https?://", x.get("href", "")) and "t.me/" not in x.get("href", "")), "")
+            link = link.split("?")[0]
+            titolo = box.select_one(".link_preview_title") if box else None
+            anteprima = box.select_one(".link_preview_description") if box else None
+            if dominio == "ilpost.it":
+                if not titolo or "ilpost.it/" not in link or any(x in link for x in ("/episodes/", "prime-pagine", "peanuts")):
+                    continue
+                titolo = titolo.get_text(" ", strip=True)
+            else:
+                righe = corpo.get_text("\n", strip=True).split("\n") if corpo else []
+                titolo = titolo.get_text(" ", strip=True) if titolo else next((r for r in righe if len(r) > 15), "")
+            if not ora or not link or not titolo:
                 continue
-            titolo, anteprima = box.select_one(".link_preview_title"), box.select_one(".link_preview_description")
-            link = box.get("href", "").split("?")[0]
-            if not titolo or "ilpost.it/" not in link or any(x in link for x in ("/episodes/", "prime-pagine", "peanuts")):
-                continue
-            voci[link] = {"title": titolo.get_text(" ", strip=True), "link": link,
-                          "summary": anteprima.get_text(" ", strip=True) if anteprima else "",
+            voci[link] = {"title": titolo, "link": link,
+                          "summary": anteprima.get_text(" ", strip=True) if anteprima else (corpo.get_text(" ", strip=True) if corpo else ""),
                           "published_parsed": datetime.fromisoformat(ora["datetime"]).utctimetuple()}
         numero = messaggi[0].get("data-post", "/").split("/")[-1]
         if not numero.isdigit():
@@ -102,7 +114,11 @@ def dal_post(cfg, visti):
 
 def leggi_feed(fonte):
     if fonte.get("telegram"):
-        voci = safe(fonte["nome"] + " (Telegram)", lambda: telegram(fonte["telegram"]), [])
+        voci = safe(fonte["nome"] + " (Telegram)", lambda: telegram(fonte["telegram"], fonte.get("dominio", "ilpost.it")), [])
+        log(f"FEED {fonte['nome']}: {len(voci)} voci")
+        return voci
+    if fonte.get("pagina"):
+        voci = safe(fonte["nome"] + " (pagina)", lambda: pagina_notizie(fonte), [])
         log(f"FEED {fonte['nome']}: {len(voci)} voci")
         return voci
     voci = safe(fonte["nome"] + " (feed)", lambda: feedparser.parse(get(fonte["feed"]).content).entries, [])
@@ -118,11 +134,59 @@ def leggi_feed(fonte):
     log(f"FEED {fonte['nome']}: {len(voci)} voci")
     return voci
 
+_robots = {}
+
+def consentito(url):
+    """Rispetta il robots.txt del sito. Se manca si può leggere; se il sito lo nega, no."""
+    base = "{0.scheme}://{0.netloc}".format(urlparse(url))
+    if base not in _robots:
+        rp = RobotFileParser()
+        try:
+            r = requests.get(base + "/robots.txt", headers=UA, timeout=20)
+            if r.status_code == 200:
+                rp.parse(r.text.splitlines())
+            elif r.status_code in (401, 403) or r.status_code >= 500:
+                rp.disallow_all = True
+            else:
+                rp.allow_all = True
+        except Exception:
+            rp.disallow_all = True
+        rp.modified()
+        _robots[base] = rp
+    return _robots[base].can_fetch("BranfiTimes", url)
+
+A_PAGAMENTO = r'"isAccessibleForFree"\s*:\s*"?false|subscription required|riservato agli abbonati|contenuto per (gli )?abbonati'
+
 def testo(url):
+    """Restituisce (paragrafi, immagine, data). paragrafi è None se l'articolo è a pagamento."""
+    if not consentito(url):
+        log(f"  il sito non consente la lettura automatica: {url}")
+        return [], None, None
     pagina = get(url).text
+    if re.search(A_PAGAMENTO, pagina, re.I):
+        return None, None, None
     t = trafilatura.extract(pagina, include_comments=False, include_tables=False, favor_precision=True) or ""
     meta = trafilatura.extract_metadata(pagina)
-    return [p.strip() for p in t.split("\n") if len(p.strip()) > 40], (meta.image if meta else None)
+    return ([p.strip() for p in t.split("\n") if len(p.strip()) > 40],
+            meta.image if meta else None, meta.date if meta else None)
+
+def pagina_notizie(fonte):
+    """Per le testate senza feed: raccoglie i titoli dalla pagina delle notizie."""
+    url = fonte["pagina"]
+    if not consentito(url):
+        log(f"FEED {fonte['nome']}: il sito non consente la lettura automatica")
+        return []
+    zuppa = BeautifulSoup(get(url).text, "lxml")
+    voci, host = {}, urlparse(url).netloc
+    for x in zuppa.find_all("a", href=True):
+        link = urljoin(url, x["href"]).split("#")[0].split("?")[0]
+        titolo = x.get_text(" ", strip=True)
+        p = urlparse(link)
+        ultimo = p.path.rstrip("/").split("/")[-1]
+        if p.netloc != host or len(titolo) < 30 or ultimo.count("-") < 3 or fonte.get("percorso", "") not in p.path:
+            continue
+        voci.setdefault(link, {"title": titolo, "link": link, "da_pagina": True})
+    return list(voci.values())[:25]
 
 STOP = set("della delle dello degli dalla nella nelle dopo sono come anche alla alle agli sulla sulle contro ancora perche oggi anni nuovo nuova ecco video foto after with from that this have over says will into about their more".split())
 
@@ -164,7 +228,8 @@ def sezione(sez, cfg, visti):
             if any(k in tutto for k in gossip):
                 continue
             lista.append({"titolo": titolo, "link": link, "fonte": fonte["nome"], "posto": posto, "radici": radici(titolo),
-                          "riassunto": riassunto(v), "solo_titolo": bool(fonte.get("telegram")), "politica": any(k in tutto for k in politica)})
+                          "riassunto": riassunto(v), "solo_titolo": bool(fonte.get("telegram")) and not fonte.get("dominio"),
+                          "da_pagina": v.get("da_pagina", False), "politica": any(k in tutto for k in politica)})
         code.append(lista)
         tutte += lista
     # Importanza = quante testate diverse ne parlano, poi quanto è in alto nel feed.
@@ -175,19 +240,34 @@ def sezione(sez, cfg, visti):
     if sez.get("per_importanza"):
         ordine = sorted(filter(ammessa, tutte), key=lambda c: (-c["testate"], c["posto"]))
     else:
+        if code and not sez.get("preferita"):
+            giro = datetime.now(ZoneInfo("Europe/Rome")).toordinal() % len(code)
+            code = code[giro:] + code[:giro]
         # Un articolo per fonte a turno, così nessuna testata domina.
         ordine = []
         for i in range(max(map(len, code), default=0)):
             for l in code:
                 quanti = 2 if l and l[0]["fonte"] == sez.get("preferita") else 1
                 ordine += [x for x in l[i*quanti:(i+1)*quanti] if ammessa(x)]
+    garantita = sez.get("garantita")
+    if garantita:
+        prima = next((c for c in tutte if c["fonte"] == garantita), None)
+        ordine = ([prima] if prima else []) + [c for c in ordine if c["fonte"] != garantita]
     scelti, gia = [], []
     for c in ordine:
         if len(scelti) >= sez["articoli"]:
             break
         if c["solo_titolo"] or c["link"] in visti or any(simili(c["radici"], x) for x in gia):
             continue
-        paragrafi, immagine = safe(c["link"], lambda: testo(c["link"]), ([], None))
+        paragrafi, immagine, data = safe(c["link"], lambda: testo(c["link"]), ([], None, None))
+        if paragrafi is None:
+            log(f"  SCARTATO (a pagamento) {c['fonte']}: {c['titolo']}")
+            continue
+        if c["da_pagina"]:
+            limite = (datetime.now(ZoneInfo("Europe/Rome")) - timedelta(hours=ore)).strftime("%Y-%m-%d")
+            if not data or data < limite:
+                log(f"  SCARTATO (vecchio o senza data) {c['fonte']}: {c['titolo']}")
+                continue
         if sum(len(p.split()) for p in paragrafi) < 80:
             paragrafi = c["riassunto"]
         if sum(len(p.split()) for p in paragrafi) < 30:
@@ -212,11 +292,14 @@ def sezione(sez, cfg, visti):
 def wiki(titolo, lingua="it"):
     """Cerca la voce e ne restituisce titolo, introduzione e miniatura."""
     q = {"action": "query", "format": "json", "generator": "search", "gsrsearch": titolo, "gsrlimit": 1,
-         "prop": "extracts|pageimages", "exintro": 1, "explaintext": 1, "pithumbsize": 500}
+         "prop": "extracts|pageimages|coordinates|pageprops", "ppprop": "wikibase_item", "exintro": 1, "explaintext": 1, "pithumbsize": 500}
     pagine = get(f"https://{lingua}.wikipedia.org/w/api.php", params=q).json()["query"]["pages"]
     p = next(iter(pagine.values()))
     par = [x for x in p.get("extract", "").split("\n") if len(x) > 30]
-    return {"titolo": p["title"], "testo": par, "foto": p.get("thumbnail", {}).get("source")}
+    punto = p.get("coordinates")
+    return {"titolo": p["title"], "testo": par, "foto": p.get("thumbnail", {}).get("source"),
+            "qid": p.get("pageprops", {}).get("wikibase_item"),
+            "punto": (punto[0]["lat"], punto[0]["lon"]) if punto else None}
 
 def rubrica(nome, elenco, giorno, controllo=None):
     for salto in range(4):
@@ -224,8 +307,10 @@ def rubrica(nome, elenco, giorno, controllo=None):
         r = safe(f"{nome}: {voce}", lambda: wiki(voce), None)
         if r and r["testo"] and (not controllo or controllo in r["titolo"].lower()):
             foto = r["foto"]
-            return {"rubrica": nome, "titolo": r["titolo"], "testo": taglia(r["testo"], 170),
-                    "foto": safe("foto " + voce, lambda: img_uri(foto), None) if foto else None}
+            art = {"rubrica": nome, "titolo": r["titolo"], "testo": taglia(r["testo"], 170),
+                   "foto": safe("foto " + voce, lambda: img_uri(foto), None) if foto else None}
+            safe("arricchimento " + voce, lambda: arricchisci(art, r, controllo == "aeroport"), None)
+            return art
     return None
 
 def pagina_del_giorno(oggi):
@@ -277,6 +362,107 @@ def quiz(elenco, giorno):
     url = f"https://commons.wikimedia.org/wiki/Special:FilePath/{quote(file + '.svg')}?width=500"
     return {"nome": nome, "foto": img_uri(url, 500)}
 
+# ---------- Mappe e scheda aeroporto ----------
+TERRE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson"
+_terre = []
+
+def mappamondo(lat, lon, lato=400):
+    """Globo centrato sul luogo, disegnato dai dati Natural Earth (pubblico dominio)."""
+    if not _terre:
+        piana = Image.new("L", (2880, 1440), 255)
+        penna = ImageDraw.Draw(piana)
+        for f in get(TERRE).json()["features"]:
+            g = f["geometry"]
+            for pol in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]):
+                penna.polygon([((x + 180) * 8, (90 - y) * 8) for x, y, *_ in pol[0]], fill=150, outline=60)
+        _terre.append(piana)
+    piana = _terre[0].load()
+    out = Image.new("L", (lato, lato), 255)
+    px, raggio = out.load(), lato / 2 - 3
+    f0, l0 = math.radians(lat), math.radians(lon)
+    for j in range(lato):
+        for i in range(lato):
+            x, y = (i - lato / 2) / raggio, (lato / 2 - j) / raggio
+            r2 = x * x + y * y
+            if r2 > 1:
+                continue
+            z = math.sqrt(1 - r2)
+            f = math.asin(max(-1, min(1, z * math.sin(f0) + y * math.cos(f0))))
+            l = l0 + math.atan2(x, z * math.cos(f0) - y * math.sin(f0))
+            gradi = (math.degrees(l) + 180) % 360
+            px[i, j] = piana[min(2879, int(gradi * 8)), min(1439, int((90 - math.degrees(f)) * 8))]
+    penna = ImageDraw.Draw(out)
+    c = lato / 2
+    penna.ellipse([3, 3, lato - 3, lato - 3], outline=0, width=2)
+    penna.ellipse([c - 20, c - 20, c + 20, c + 20], outline=255, width=9)
+    penna.ellipse([c - 18, c - 18, c + 18, c + 18], outline=0, width=5)
+    penna.ellipse([c - 5, c - 5, c + 5, c + 5], fill=0, outline=255)
+    buf = io.BytesIO()
+    out.save(buf, "PNG", optimize=True)
+    return f'<img class="globo" src="data:image/png;base64,{base64.b64encode(buf.getvalue()).decode()}">'
+
+def entita(qid):
+    q = {"action": "wbgetentities", "ids": qid, "props": "claims|sitelinks", "format": "json"}
+    return get("https://www.wikidata.org/w/api.php", params=q).json()["entities"][qid]
+
+def valori(ent, prop):
+    return [c for c in ent.get("claims", {}).get(prop, []) if c.get("rank") != "deprecated" and "datavalue" in c["mainsnak"]]
+
+def destinazioni(lingua, titolo, quante=3):
+    q = {"action": "parse", "page": titolo, "prop": "text", "format": "json", "redirects": 1}
+    zuppa = BeautifulSoup(get(f"https://{lingua}.wikipedia.org/w/api.php", params=q).json()["parse"]["text"]["*"], "lxml")
+    for x in zuppa.select("sup, style"):
+        x.decompose()
+    for h in zuppa.find_all(["h2", "h3"]):
+        if not re.search("destinazioni|destinations", h.get_text(), re.I):
+            continue
+        tabella = h.find_next("table")
+        if not tabella:
+            continue
+        mete = []
+        for riga in tabella.find_all("tr")[1:]:
+            celle = riga.find_all(["td", "th"])
+            if len(celle) >= 2:
+                for a in celle[1].find_all("a"):
+                    nome = a.get_text(" ", strip=True)
+                    if len(nome) > 2 and nome not in mete and not re.match("(?i)(stagional|seasonal|charter|cargo)", nome):
+                        mete.append(nome)
+        if mete:
+            return mete[:quante]
+    return []
+
+def scheda_aeroporto(ent, titolo_it):
+    testo_di = lambda p: next((c["mainsnak"]["datavalue"]["value"] for c in valori(ent, p)), "")
+    passeggeri = []
+    for c in valori(ent, "P3872"):
+        quando = c.get("qualifiers", {}).get("P585")
+        if quando and "datavalue" in quando[0]:
+            anno = quando[0]["datavalue"]["value"]["time"][1:5]
+            passeggeri.append((anno, int(float(c["mainsnak"]["datavalue"]["value"]["amount"]))))
+    traffico = ""
+    if passeggeri:
+        anno, n = max(passeggeri)
+        traffico = f"{n:,}".replace(",", ".") + f" ({anno})"
+    mete = safe("destinazioni it", lambda: destinazioni("it", titolo_it), [])
+    inglese = ent.get("sitelinks", {}).get("enwiki", {}).get("title")
+    if not mete and inglese:
+        mete = safe("destinazioni en", lambda: destinazioni("en", inglese), [])
+    righe = [("IATA", testo_di("P238")), ("ICAO", testo_di("P239")), ("Passeggeri annui", traffico),
+             ("Collegamenti", ", ".join(mete))]
+    return '<div class="scheda">' + "".join(f"<p><b>{a}:</b> {E(str(b))}</p>" for a, b in righe if b) + "</div>"
+
+def arricchisci(r, voce_wiki, aeroporto):
+    """Aggiunge mappa (e scheda, per gli aeroporti). Se qualcosa manca, l'articolo resta."""
+    ent = safe("wikidata", lambda: entita(voce_wiki["qid"]), {}) if voce_wiki.get("qid") else {}
+    punto = voce_wiki.get("punto")
+    if not punto and valori(ent, "P625"):
+        v = valori(ent, "P625")[0]["mainsnak"]["datavalue"]["value"]
+        punto = (v["latitude"], v["longitude"])
+    r["extra"] = safe("mappa " + r["titolo"], lambda: mappamondo(*punto), "") if punto else ""
+    if aeroporto and ent:
+        r["extra"] += safe("scheda aeroporto", lambda: scheda_aeroporto(ent, voce_wiki["titolo"]), "")
+    log(f"ATLANTE {r['titolo']}: mappa {'sì' if 'globo' in r['extra'] else 'no'}")
+
 # ---------- Impaginazione ----------
 def articolo(a):
     foto = f'<img src="{a["foto"]}">' if a.get("foto") else ""
@@ -284,7 +470,7 @@ def articolo(a):
     nota = " · estratto" if a.get("tagliato") else ""
     fonte = f'<div class="fonte">{E(a["fonte"])}{nota}</div>' if a.get("fonte") else ""
     occhio = f'<div class="occhio">{E(a["rubrica"])}</div>' if a.get("rubrica") else ""
-    return f'<article>{occhio}<h3>{E(a["titolo"])}</h3>{fonte}{foto}{corpo}</article>'
+    return f'<article>{occhio}<h3>{E(a["titolo"])}</h3>{fonte}{foto}{corpo}{a.get("extra", "")}</article>'
 
 def elenco(titolo, righe):
     if not righe:
@@ -313,6 +499,7 @@ def componi(cfg, data_lunga, notizie, atlante, oggi_storia, soluzione, post=""):
     article{{margin-bottom:3mm}} p{{margin:0 0 1mm;text-align:justify;hyphens:auto;orphans:2;widows:2}}
     .fonte,.occhio{{font:700 5.8pt 'Libre Franklin',Arial,sans-serif;text-transform:uppercase;margin-bottom:1mm;break-after:avoid}}
     .occhio{{border-bottom:.5pt solid #000}} img{{width:100%;margin-bottom:1mm}}
+    .globo{{display:block;width:80%;margin:1mm auto;break-inside:avoid}} .scheda{{break-inside:avoid}} .scheda p{{text-align:left}}
     ul{{margin:0;padding-left:3mm}} li{{margin-bottom:1mm}} .brevi{{margin-bottom:1.3mm}} .brevi h3{{font-size:8pt;margin:0}} .brevi .occhio{{margin-bottom:.4mm}} .indice+.cols{{break-before:page}}"""
     brevi = "".join(f'<article class="brevi"><div class="occhio">{E(s)}</div><h3>{E(a[0]["titolo"])}</h3></article>' for s, a in notizie if a)
     corpo = f'<header><h1>{E(cfg["giornale"])}</h1><div class="data">{E(data_lunga)} · {E(cfg["motto"])}</div></header><div class="indice">{brevi}</div>'
@@ -398,7 +585,7 @@ def main():
     vecchio = {k: v for k, v in vecchio.items() if isinstance(v, int) and 0 < giorno - v < 7} if isinstance(vecchio, dict) else {}
     visti = set(vecchio)
 
-    log(f"VERSIONE 5, generato il {oggi:%d/%m/%Y %H:%M}")
+    log(f"VERSIONE 7, generato il {oggi:%d/%m/%Y %H:%M}")
     notizie = [(s["titolo"], sezione(s, cfg, visti)) for s in cfg["sezioni"]]
     post = safe("Dal Post", lambda: dal_post(cfg, visti), "")
     pag = safe("pagina del giorno", lambda: pagina_del_giorno(oggi), {})
