@@ -1,289 +1,99 @@
-# The David Times — Personal Daily Kindle Newspaper Configuration
-# Pulls real front-page lead stories from BBC, CNN, NPR, SFGate, and major gaming desks,
-# ranked by editorial hero prominence + cross-outlet consensus (zero API keys required).
+# The Branfi Morning Times
+giornale: "The Branfi Morning Times"
+motto: "Il mondo, prima del caffè"
+pagina: {larghezza_mm: 91, altezza_mm: 123, corpo_pt: 7.6, colonne: 2}
+parole_per_articolo: 260
+filtro_politica: ["/politica", "governo", "meloni", "schlein", "salvini", "parlamento", "senato", "ministro", "elezioni", "referendum", "partito", "consiglio comunale", "assessore"]
+filtro_gossip: ["gossip", "fidanzat", "divorzi", "red carpet", "outfit", "dating", "girlfriend", "boyfriend", "promo code", "best deals", "oroscopo"]
 
-paper:
-  title: "The David Times"
-  motto: "All David’s News That’s Fit to Read"
-  edition: "San Francisco Edition"
-  price_line: "Kindle Edition · Free"
-  start_date: "2026-11-24"       # Used to calculate Vol. / No. issue numbering
-  timezone: "America/Los_Angeles"
+sezioni:
+  - titolo: "Palermo"
+    articoli: 3
+    senza_politica: true
+    fonti:
+      - {nome: "PalermoToday", feed: "https://www.palermotoday.it/rss", sito: "https://www.palermotoday.it/"}
+      - {nome: "Repubblica Palermo", feed: "https://palermo.repubblica.it/rss/cronaca/rss2.0.xml", sito: "https://palermo.repubblica.it/"}
+  - titolo: "Mantova"
+    articoli: 2
+    senza_politica: true
+    fonti:
+      - {nome: "MantovaUno", feed: "https://www.mantovauno.it/feed/", sito: "https://www.mantovauno.it/"}
+      - {nome: "Gazzetta di Mantova", feed: "https://www.gazzettadimantova.it/rss", sito: "https://www.gazzettadimantova.it/"}
+  - titolo: "Italia"
+    articoli: 4
+    senza_politica: true
+    fonti:
+      - {nome: "Il Post", feed: "https://www.ilpost.it/feed/", sito: "https://www.ilpost.it/"}
+      - {nome: "Open", feed: "https://www.open.online/feed/", sito: "https://www.open.online/"}
+      - {nome: "la Repubblica", feed: "https://www.repubblica.it/rss/cronaca/rss2.0.xml", sito: "https://www.repubblica.it/"}
+      - {nome: "il Giornale", feed: "https://www.ilgiornale.it/feed.xml", sito: "https://www.ilgiornale.it/"}
+  - titolo: "Mondo"
+    articoli: 4
+    ore: 120
+    fonti:
+      - {nome: "RNZ Pacific", feed: "https://www.rnz.co.nz/rss/pacific.xml", sito: "https://www.rnz.co.nz/international/pacific-news"}
+      - {nome: "Global Voices Caraibi", feed: "https://globalvoices.org/-/world/caribbean/feed/", sito: "https://globalvoices.org/"}
+      - {nome: "Global Voices Italia", feed: "https://it.globalvoices.org/feed/", sito: "https://it.globalvoices.org/"}
+      - {nome: "Eurasianet", feed: "https://eurasianet.org/feed", sito: "https://eurasianet.org/"}
+  - titolo: "Aviazione"
+    articoli: 2
+    ore: 72
+    fonti:
+      - {nome: "AeroTime", feed: "https://www.aerotime.aero/feed", sito: "https://www.aerotime.aero/"}
+      - {nome: "Simple Flying", feed: "https://simpleflying.com/feed/", sito: "https://simpleflying.com/"}
+      - {nome: "ItaliaVola", feed: "https://www.italiavola.com/feed/", sito: "https://www.italiavola.com/"}
+  - titolo: "Cinema e serie TV"
+    articoli: 2
+    senza_gossip: true
+    fonti:
+      - {nome: "BadTaste", feed: "https://www.badtaste.it/feed/", sito: "https://www.badtaste.it/"}
+      - {nome: "Deadline", feed: "https://deadline.com/feed/", sito: "https://deadline.com/"}
+      - {nome: "Variety", feed: "https://variety.com/v/film/feed/", sito: "https://variety.com/"}
+  - titolo: "Gaming"
+    articoli: 1
+    senza_gossip: true
+    fonti:
+      - {nome: "VGC", feed: "https://www.videogameschronicle.com/feed/", sito: "https://www.videogameschronicle.com/"}
+      - {nome: "Eurogamer", feed: "https://www.eurogamer.net/feed", sito: "https://www.eurogamer.net/"}
+  - titolo: "Software"
+    articoli: 1
+    fonti:
+      - {nome: "Ars Technica", feed: "https://feeds.arstechnica.com/arstechnica/technology-lab", sito: "https://arstechnica.com/"}
+      - {nome: "The Register", feed: "https://www.theregister.com/software/headlines.atom", sito: "https://www.theregister.com/"}
 
-device:
-  # 6.8"–7" Paperwhite (11th/12th gen) & Oasis have a 3:4 portrait aspect ratio.
-  # 108mm x 144mm matches the physical screen proportions at 300 PPI with crisp typography.
-  profile: "kindle_paperwhite_7"
-  page_width_mm: 108
-  page_height_mm: 144
-  margin_top_mm: 8.5
-  margin_bottom_mm: 8.5
-  margin_sides_mm: 6.0
-  grayscale_images: true
-  eink_contrast: 1.22
-  eink_sharpness: 1.35
-
-weather:
-  enabled: true
-  city: "San Francisco"
-  latitude: 37.7749
-  longitude: -122.4194
-  unit: "fahrenheit"             # "fahrenheit" or "celsius"
-
-markets:
-  enabled: true
-  movers_count: 5                # Top 5 gainers & top 5 losers
-  earnings_count: 7              # Top 7 largest-cap upcoming earnings
-  earnings_lookahead_days: 6
-
-snapshots:
-  enabled: true
-  hn_count: 6                    # Top 6 Hacker News front-page titles
-  lobsters_count: 6              # Top 6 Lobste.rs hottest thread titles
-  gaming_wire_count: 10          # Top 10 diverse gaming headlines / Reddit buzz titles
-
-# Front-page benchmark feeds used purely to detect cross-outlet breaking news consensus.
-# If CNN/BBC/NPR AND The New York Times front page are leading with the same story, it rockets to Page 1!
-consensus_feeds:
-  - name: "NYTimes"
-    url: "https://rss.nytimes.com/services/xml/rss/nyt/HomePage.xml"
-
-interests:
-  # Stories mentioning these words receive a ranking boost within their section.
-  boost_keywords:
-    - "san francisco"
-    - "bay area"
-    - "muni"
-    - "bart"
-    - "valve"
-    - "steam"
-    - "gta"
-    - "nintendo"
-    - "playstation"
-    - "xbox"
-    - "indie"
-    - "godot"
-    - "rpg"
-    - "fromsoftware"
-    - "zelda"
-    - "nvidia"
-    - "ai"
-    - "open source"
-    - "linux"
-    - "compiler"
-    - "rust"
-    - "python"
-    - "postgres"
-    - "hbo"
-    - "a24"
-    - "apple tv"
-    - "pixar"
-
-  # Stories matching these words are filtered out (keeps SEO spam, deals & fluff out of your paper).
-  mute_keywords:
-    - "wordle"
-    - "connections hints"
-    - "connections answers"
-    - "strands hints"
-    - "mini crossword"
-    - "quordle"
-    - "sponsored"
-    - "horoscope"
-    - "best deals"
-    - "promo code"
-    - "discount code"
-    - "gift guide"
-    - "black friday deal"
-    - "cyber monday deal"
-    - "where to buy"
-    - "how to watch"
-    - "what time does"
-    - "las vegas"
-    - "disneyland"
-
-limits:
-  max_age_hours: 48              # Prefer fresh news from the last 48 hours
-  max_article_words: 450         # Keep articles crisp & newspaper-length across 7 sections
-  front_lead_words: 310          # Keep Page 1 lead tight so Morning Briefing sits cleanly
-  min_article_words: 65          # Skip ultra-short stubs
-  briefing_items: 7              # One front-page "In Brief" highlight per section!
-  also_in_news_items: 10         # Back-page quick digest items
-  fetch_timeout_seconds: 12
-
-sections:
-  - id: "top_news"
-    title: "Top News"
-    subtitle: "Front Page · World & National"
-    max_articles: 4
-    max_per_source: 2
-    feeds:
-      - name: "CNN"
-        type: "cnn_home"         # Live CNN.com front-page hero stories
-        weight: 1.35
-      - name: "BBC News"
-        type: "bbc_home"         # Live BBC.com/news front-page hero stories
-        weight: 1.35
-      - name: "NPR"
-        type: "npr_home"         # Live NPR homepage top stories
-        weight: 1.20
-      - name: "PBS NewsHour"
-        type: "rss"
-        url: "https://www.pbs.org/newshour/feeds/rss/headlines"
-        weight: 1.05
-
-  - id: "san_francisco"
-    title: "San Francisco"
-    subtitle: "Bay Area & City Desk"
-    max_articles: 4
-    max_per_source: 2
-    feeds:
-      - name: "SFGate"
-        type: "sfgate_home"      # Live SFGate.com homepage top Bay Area stories
-        weight: 1.40
-      - name: "KQED News"
-        type: "rss"
-        url: "https://ww2.kqed.org/news/feed/"
-        weight: 1.25
-      - name: "Mission Local"
-        type: "rss"
-        url: "https://missionlocal.org/feed/"
-        weight: 1.25
-      - name: "The SF Standard"
-        type: "rss"
-        url: "https://sfstandard.com/feed/"
-        weight: 1.20
-      - name: "SFist"
-        type: "rss"
-        url: "https://sfist.com/rss/"
-        weight: 1.00
-
-  - id: "gaming"
-    title: "Gaming"
-    subtitle: "Interactive & Play"
-    max_articles: 4
-    max_per_source: 2
-    feeds:
-      - name: "Rock Paper Shotgun"
-        type: "rps_news"         # Live RockPaperShotgun.com/news top stories
-        weight: 1.30
-      - name: "VGC"
-        type: "rss"
-        url: "https://www.videogameschronicle.com/feed/"
-        weight: 1.25
-      - name: "IGN"
-        type: "rss"
-        url: "https://feeds.feedburner.com/ign/all"
-        weight: 1.20
-      - name: "Eurogamer"
-        type: "rss"
-        url: "https://www.eurogamer.net/feed"
-        weight: 1.20
-      - name: "PC Gamer"
-        type: "rss"
-        url: "https://www.pcgamer.com/rss/"
-        weight: 1.15
-      - name: "Kotaku"
-        type: "rss"
-        url: "https://kotaku.com/rss"
-        weight: 1.05
-      - name: "Gematsu"
-        type: "rss"
-        url: "https://www.gematsu.com/feed"
-        weight: 1.05
-
-  - id: "movies"
-    title: "Movies"
-    subtitle: "Cinema & Box Office"
-    max_articles: 3
-    max_per_source: 2
-    feeds:
-      - name: "Variety"
-        type: "rss"
-        url: "https://variety.com/v/film/feed/"
-        weight: 1.30
-      - name: "The Hollywood Reporter"
-        type: "rss"
-        url: "https://www.hollywoodreporter.com/c/movies/feed/"
-        weight: 1.30
-      - name: "Deadline"
-        type: "rss"
-        url: "https://deadline.com/v/film/feed/"
-        weight: 1.20
-      - name: "IndieWire"
-        type: "rss"
-        url: "https://www.indiewire.com/c/film/feed/"
-        weight: 1.15
-
-  - id: "television"
-    title: "Television"
-    subtitle: "Streaming & Series"
-    max_articles: 3
-    max_per_source: 2
-    feeds:
-      - name: "Variety"
-        type: "rss"
-        url: "https://variety.com/v/tv/feed/"
-        weight: 1.30
-      - name: "The Hollywood Reporter"
-        type: "rss"
-        url: "https://www.hollywoodreporter.com/c/tv/feed/"
-        weight: 1.30
-      - name: "Deadline"
-        type: "rss"
-        url: "https://deadline.com/v/tv/feed/"
-        weight: 1.20
-      - name: "TVLine"
-        type: "rss"
-        url: "https://tvline.com/feed/"
-        weight: 1.10
-
-  - id: "software_cs"
-    title: "Software & CS"
-    subtitle: "Engineering, Security & Tech"
-    max_articles: 4
-    max_per_source: 2
-    feeds:
-      # Real reported tech/software journalism (Hacker News & Lobste.rs titles appear in the Developer Pulse box above!)
-      - name: "Ars Technica"
-        type: "rss"
-        url: "https://feeds.arstechnica.com/arstechnica/technology-lab"
-        weight: 1.35
-      - name: "The Register"
-        type: "rss"
-        url: "https://www.theregister.com/software/headlines.atom"
-        weight: 1.25
-      - name: "TechCrunch"
-        type: "rss"
-        url: "https://techcrunch.com/feed/"
-        weight: 1.20
-      - name: "The New Stack"
-        type: "rss"
-        url: "https://thenewstack.io/feed/"
-        weight: 1.20
-      - name: "IEEE Spectrum"
-        type: "rss"
-        url: "https://spectrum.ieee.org/feeds/feed.rss"
-        weight: 1.15
-
-  - id: "markets"
-    title: "Markets"
-    subtitle: "Stocks, Movers & Earnings"
-    max_articles: 3
-    max_per_source: 2
-    feeds:
-      - name: "CNBC Markets"
-        type: "rss"
-        url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15839069"
-        weight: 1.35
-      - name: "CNBC Finance"
-        type: "rss"
-        url: "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664"
-        weight: 1.25
-      - name: "MarketWatch"
-        type: "rss"
-        url: "https://feeds.content.dowjones.io/public/rss/mw_topstories"
-        weight: 1.20
-      - name: "BBC Business"
-        type: "rss"
-        url: "https://feeds.bbci.co.uk/news/business/rss.xml"
-        weight: 1.05
+# Voci cercate su Wikipedia; ne esce una per rubrica al giorno, a rotazione.
+luoghi_remoti: [Tristan da Cunha, Isole Pitcairn, Tokelau, Isole Chatham, Kerguelen, Socotra, Longyearbyen, Niue, Isola di Sant'Elena, Saint-Pierre e Miquelon, Wallis e Futuna, Isola di Pasqua, Ittoqqortoormiit, Foula, Barbuda, Saba (isola), Isola Norfolk, Isole Cocos e Keeling, Nauru, Tuvalu, Rodrigues, Fernando de Noronha, Isole Diomede, Oymyakon]
+confini_strani: [Baarle-Hertog, Büsingen am Hochrhein, Campione d'Italia, Llívia, Point Roberts, Bir Tawil, Isola dei Fagiani, Oecusse, Nakhchivan, Exclave di Kaliningrad, Northwest Angle, Kleinwalsertal, Jungholz, Märket, Ceuta, Melilla, Cabinda, Madha, Dahagram-Angarpota, Vennbahn, Isola di Hans, Corridoio di Wakhan]
+aeroporti: [Aeroporto di Lukla, Aeroporto di Barra, Aeroporto di Saba, Aeroporto di Gibilterra, Aeroporto di Courchevel, Aeroporto di Paro, Aeroporto di Madera, Aeroporto di Sant'Elena, Aeroporto di Gustavia, Aeroporto di Toncontín, Aeroporto di Svalbard, Aeroporto di Funafuti, Aeroporto di Gisborne, Aeroporto di Daocheng Yading, Aeroporto Principessa Giuliana, Aeroporto di Narsarsuaq, Aeroporto di Qamdo Bamda, Aeroporto di Vágar, Aeroporto di Pantelleria, Aeroporto di Lampedusa]
+# Solo territori e regioni: nessuno dei 197 Stati. [nome, nome del file bandiera su Wikimedia Commons]
+quiz_bandiere:
+  - [Bermuda, Flag of Bermuda]
+  - [Groenlandia, Flag of Greenland]
+  - [Isole Fær Øer, Flag of the Faroe Islands]
+  - [Isole Åland, Flag of Åland]
+  - [Isola di Man, Flag of the Isle of Man]
+  - [Jersey, Flag of Jersey]
+  - [Guernsey, Flag of Guernsey]
+  - [Aruba, Flag of Aruba]
+  - [Curaçao, Flag of Curaçao]
+  - [Sint Maarten, Flag of Sint Maarten]
+  - [Nunavut, Flag of Nunavut]
+  - [Yukon, Flag of Yukon]
+  - [Polinesia Francese, Flag of French Polynesia]
+  - [Isole Cayman, Flag of the Cayman Islands]
+  - [Anguilla, Flag of Anguilla]
+  - [Montserrat, Flag of Montserrat]
+  - [Isole Falkland, Flag of the Falkland Islands]
+  - [Isole Pitcairn, Flag of the Pitcairn Islands]
+  - [Tokelau, Flag of Tokelau]
+  - [Guam, Flag of Guam]
+  - [Samoa Americane, Flag of American Samoa]
+  - [Isole Marianne Settentrionali, Flag of the Northern Mariana Islands]
+  - [Isola Norfolk, Flag of Norfolk Island]
+  - [Isola di Natale, Flag of Christmas Island]
+  - [Bonaire, Flag of Bonaire]
+  - [Saba, Flag of Saba]
+  - [Sint Eustatius, Flag of Sint Eustatius]
+  - [Hong Kong, Flag of Hong Kong]
+  - [Macao, Flag of Macau]
+  - [Isole Vergini Britanniche, Flag of the British Virgin Islands]
