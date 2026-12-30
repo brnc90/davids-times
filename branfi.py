@@ -137,6 +137,15 @@ def riassunto(v):
     grezzo = v["content"][0]["value"] if v.get("content") else v.get("summary", "")
     return [p.strip() for p in BeautifulSoup(grezzo, "lxml").get_text("\n").split("\n") if len(p.strip()) > 40]
 
+def pertinente(sez, titolo, link, paragrafi):
+    """Controlla di che luogo parla l'articolo, non chi lo pubblica."""
+    if not sez.get("luoghi"):
+        return True
+    cerca = lambda parole, t: len(re.findall(r"\b(?:" + "|".join(parole) + r")", t, re.I)) if parole else 0
+    if cerca(sez.get("escludi_titolo"), titolo) or any(x in link for x in sez.get("escludi_link", [])):
+        return False
+    return cerca(sez["luoghi"], titolo) > 0 or cerca(sez["luoghi"], " ".join(paragrafi)) >= 2
+
 def sezione(sez, cfg, visti):
     ore = sez.get("ore", 36)
     politica = cfg["filtro_politica"] if sez.get("senza_politica") else []
@@ -169,7 +178,9 @@ def sezione(sez, cfg, visti):
         # Un articolo per fonte a turno, così nessuna testata domina.
         ordine = []
         for i in range(max(map(len, code), default=0)):
-            ordine += [l[i] for l in code if i < len(l) and ammessa(l[i])]
+            for l in code:
+                quanti = 2 if l and l[0]["fonte"] == sez.get("preferita") else 1
+                ordine += [x for x in l[i*quanti:(i+1)*quanti] if ammessa(x)]
     scelti, gia = [], []
     for c in ordine:
         if len(scelti) >= sez["articoli"]:
@@ -181,6 +192,9 @@ def sezione(sez, cfg, visti):
             paragrafi = c["riassunto"]
         if sum(len(p.split()) for p in paragrafi) < 30:
             log(f"  SCARTATO (testo non leggibile) {c['fonte']}: {c['link']}")
+            continue
+        if not pertinente(sez, c["titolo"], c["link"], paragrafi):
+            log(f"  SCARTATO (altro luogo) {c['fonte']}: {c['titolo']}")
             continue
         brevi = taglia(paragrafi, cfg["parole_per_articolo"])
         art = {"titolo": c["titolo"], "link": c["link"], "fonte": c["fonte"], "testo": brevi, "tagliato": len(brevi) < len(paragrafi), "foto": None}
@@ -384,7 +398,7 @@ def main():
     vecchio = {k: v for k, v in vecchio.items() if isinstance(v, int) and 0 < giorno - v < 7} if isinstance(vecchio, dict) else {}
     visti = set(vecchio)
 
-    log(f"VERSIONE 4, generato il {oggi:%d/%m/%Y %H:%M}")
+    log(f"VERSIONE 5, generato il {oggi:%d/%m/%Y %H:%M}")
     notizie = [(s["titolo"], sezione(s, cfg, visti)) for s in cfg["sezioni"]]
     post = safe("Dal Post", lambda: dal_post(cfg, visti), "")
     pag = safe("pagina del giorno", lambda: pagina_del_giorno(oggi), {})

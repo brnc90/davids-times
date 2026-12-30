@@ -11,15 +11,20 @@ filtro_gossip: ["gossip", "fidanzat", "divorzi", "red carpet", "outfit", "dating
 
 sezioni:
   - titolo: "Palermo"
-    articoli: 3
+    articoli: 5
     senza_politica: true
+    ore: 48
+    preferita: "PalermoToday"
+    luoghi: ["palerm", "mondello", "sferracavallo", "monreale", "bagheria", "punta raisi", "cinisi", "terrasini", "carini", "partinico", "termini imerese", "cefal", "misilmeri", "villabate", "corleone", "madonie", "ustica", "isola delle femmine"]
     fonti:
       - {nome: "PalermoToday", feed: "https://www.palermotoday.it/rss", sito: "https://www.palermotoday.it/"}
       - {nome: "BlogSicilia", feed: "https://www.blogsicilia.it/palermo/feed/", sito: "https://www.blogsicilia.it/palermo/"}
       - {nome: "Giornale di Sicilia", feed: "https://gds.it/feed/", sito: "https://palermo.gds.it/"}
   - titolo: "Mantova"
-    articoli: 2
+    articoli: 4
     senza_politica: true
+    ore: 72
+    luoghi: ["mantov", "suzzara", "viadana", "castiglione delle stiviere", "curtatone", "borgo virgilio", "ostiglia", "goito", "asola", "marmirolo", "sermide", "poggio rusco", "volta mantovana", "roverbella"]
     fonti:
       - {nome: "MantovaUno", feed: "https://www.mantovauno.it/feed/", sito: "https://www.mantovauno.it/"}
       - {nome: "La Voce di Mantova", feed: "https://www.vocedimantova.it/feed/", sito: "https://www.vocedimantova.it/"}
@@ -27,6 +32,9 @@ sezioni:
     articoli: 6
     senza_politica: true
     per_importanza: true
+    luoghi: ["italia\\b", "roma\\b", "milan", "napol", "torin", "palerm", "genov", "bologn", "firenz", "bari\\b", "catania", "venez", "veron", "messina", "padov", "trieste", "brescia", "bergam", "modena", "parma", "reggio", "perugia", "cagliari", "sicili", "lombard", "lazio", "campan", "venet", "piemont", "emilia", "toscan", "puglia", "calabr", "sardegn", "ligur", "marche\\b", "abruzz", "friul", "trentin", "umbria", "basilicat", "molise", "salern", "foggia", "taranto", "lecce", "ancona", "pescara", "trento", "bolzano", "como\\b", "varese", "monza", "pisa\\b", "livorno", "rimini", "ravenna", "ferrara", "siracusa", "trapani", "agrigento", "caserta", "latina\\b"]
+    escludi_link: ["/mondo/", "/esteri/"]
+    escludi_titolo: ["usa\\b", "stati uniti", "trump", "cina\\b", "russia", "putin", "ucrain", "israel", "gaza", "iran", "francia", "parigi", "germania", "berlino", "spagna", "londra", "regno unito", "brasile", "india\\b", "giappone", "turchia", "egitto", "libano", "siria", "venezuela", "messico"]
     fonti:
       - {nome: "ANSA", feed: "https://www.ansa.it/sito/ansait_rss.xml", sito: "https://www.ansa.it/"}
       - {nome: "Il Post (Telegram)", telegram: "ilpostgram"}
@@ -49,15 +57,16 @@ sezioni:
       - {nome: "RNZ Pacific", feed: "https://www.rnz.co.nz/rss/pacific.xml", sito: "https://www.rnz.co.nz/international/pacific-news"}
       - {nome: "Global Voices Caraibi", feed: "https://globalvoices.org/-/world/caribbean/feed/", sito: "https://globalvoices.org/"}
   - titolo: "Aviazione"
-    articoli: 2
+    articoli: 5
     ore: 72
     fonti:
       - {nome: "AeroTime", feed: "https://www.aerotime.aero/feed", sito: "https://www.aerotime.aero/"}
       - {nome: "Simple Flying", feed: "https://simpleflying.com/feed/", sito: "https://simpleflying.com/"}
       - {nome: "ItaliaVola", feed: "https://www.italiavola.com/feed/", sito: "https://www.italiavola.com/"}
   - titolo: "Cinema e serie TV"
-    articoli: 2
+    articoli: 5
     senza_gossip: true
+    ore: 60
     fonti:
       - {nome: "BadTaste", feed: "https://www.badtaste.it/feed/", sito: "https://www.badtaste.it/"}
       - {nome: "Deadline", feed: "https://deadline.com/feed/", sito: "https://deadline.com/"}
