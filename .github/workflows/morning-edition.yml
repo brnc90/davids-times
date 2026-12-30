@@ -2,11 +2,10 @@ name: Daily Kindle Newspaper
 
 on:
   schedule:
-    # Three staggered off-peak morning triggers (5:13, 5:43, 6:19 AM PST / 6:13, 6:43, 7:19 AM PDT).
-    # The first run that succeeds publishes today's PDF; subsequent runs exit in ~4s via the duplicate guard.
-    - cron: '13 13 * * *'
-    - cron: '43 13 * * *'
-    - cron: '19 14 * * *'
+    # Orari UTC: in Italia 5:17-6:17 d'inverno, un'ora dopo d'estate.
+    - cron: '17 4 * * *'
+    - cron: '47 4 * * *'
+    - cron: '19 5 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,66 +15,36 @@ jobs:
   build-and-publish:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Check archive and skip if already built today
+      - uses: actions/checkout@v4
+      - name: Recupera archivio
         id: archive
         run: |
-          mkdir -p dist/issues
+          mkdir -p dist
           if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
             git fetch origin gh-pages --depth=1
             git archive origin/gh-pages issues 2>/dev/null | tar -x -C dist || true
             git show origin/gh-pages:history.json > dist/history.json 2>/dev/null || rm -f dist/history.json
           fi
-          TODAY_PT=$(TZ="America/Los_Angeles" date +%Y-%m-%d)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "dist/issues/${TODAY_PT}-The-David-Times.pdf" ]; then
-            echo "Today's issue (${TODAY_PT}) is already published — skipping backup cron."
+          OGGI=$(TZ="Europe/Rome" date +%Y-%m-%d)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -f "dist/issues/${OGGI}-Branfi-Morning-Times.pdf" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Set up Python 3.12
+      - uses: actions/setup-python@v5
         if: steps.archive.outputs.skip != 'true'
-        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: "pip"
-
-      - name: Install Python dependencies
+          cache: pip
+      - name: Installa
         if: steps.archive.outputs.skip != 'true'
         run: |
-          python -m pip install --upgrade pip
           pip install -r requirements.txt
-
-      - name: Install Playwright Chromium
+          playwright install chromium --with-deps
+      - name: Genera il giornale
         if: steps.archive.outputs.skip != 'true'
-        run: playwright install chromium --with-deps
-
-      - name: Generate The David Times PDF & OPDS catalog
+        run: python branfi.py --publish-dir dist --base-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+      - uses: peaceiris/actions-gh-pages@v4
         if: steps.archive.outputs.skip != 'true'
-        run: |
-          BASE_URL="https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
-          python -m src.main \
-            --config config.yaml \
-            --output output/latest.pdf \
-            --publish-dir dist \
-            --base-url "$BASE_URL"
-
-      - name: Upload PDF as workflow artifact
-        if: steps.archive.outputs.skip != 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: the-david-times-latest
-          path: output/latest.pdf
-          retention-days: 7
-
-      - name: Deploy to GitHub Pages (gh-pages branch)
-        if: steps.archive.outputs.skip != 'true'
-        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: gh-pages
-          commit_message: "Publish daily edition of The David Times"
