@@ -1,39 +1,65 @@
 FEED PalermoToday: 25 voci
-ERRORE Repubblica Palermo (feed): HTTPError: 403 Client Error: Forbidden for url: https://palermo.repubblica.it/rss/cronaca/rss2.0.xml
-ERRORE Repubblica Palermo (ricerca feed): HTTPError: 403 Client Error: Forbidden for url: https://palermo.repubblica.it/
-FEED Repubblica Palermo: 0 voci
-SEZIONE Palermo: 3 articoli
+FEED Repubblica Palermo: 25 voci
+  [1 testate] PalermoToday: Gli affluenti del fiume Oreto, Sant’Elia (Pioppo): percorso naturalistico alla scoperta del fiume di città
+  [1 testate] PalermoToday: Dammusi della Zisa, parte il polo per gli under 35: apre l'avviso per Spazio Giovani in Comune
+  [1 testate] PalermoToday: Liste d'attesa, 24 milioni alla Sicilia: Cimo-Fesmed chiede di agire subito
+SEZIONE Palermo: 3 articoli su 3
 FEED MantovaUno: 10 voci
 ERRORE Gazzetta di Mantova (feed): HTTPError: 404 Client Error: Not Found for url: https://www.gazzettadimantova.it/rss
 FEED Gazzetta di Mantova: 0 voci
-SEZIONE Mantova: 2 articoli
+  [1 testate] MantovaUno: Viminale, deciso il nuovo piano d’impiego dei militari di “Strade Sicure”
+  [1 testate] MantovaUno: Papa Leone “Il bene del popolo cubano orienti ogni decisione”
+SEZIONE Mantova: 2 articoli su 2
+FEED ANSA: 39 voci
 ERRORE Il Post (feed): HTTPError: 403 Client Error: Forbidden for url: https://www.ilpost.it/feed/
 FEED Il Post: 0 voci
 FEED Open: 12 voci
-ERRORE la Repubblica (feed): HTTPError: 403 Client Error: Forbidden for url: https://www.repubblica.it/rss/cronaca/rss2.0.xml
-ERRORE la Repubblica (ricerca feed): HTTPError: 403 Client Error: Forbidden for url: https://www.repubblica.it/
-FEED la Repubblica: 0 voci
+FEED la Repubblica: 30 voci
 ERRORE il Giornale (feed): HTTPError: 404 Client Error: Not Found for url: https://www.ilgiornale.it/feed.xml
 FEED il Giornale: 0 voci
-SEZIONE Italia: 4 articoli
+  [2 testate] la Repubblica: Ricina, il legale dei Di Vita: “Tornare ipotesi incidente”. Ma le indagini per omicidio proseguono
+  [2 testate] ANSA: Nuovo avviso agli americani a Cuba: 'State al riparo'. Pechino: 'L'uso della forza rischia di aprire un vaso di Pandora' - IL LIVEBLOG
+  [2 testate] ANSA: Putin augura buon anno a Trump, Xi, Castro, il Papa e Prodi. L'ex premier: 'Io spero che nel 2027 torni la pace'
+  [2 testate] la Repubblica: Il bambino sacro della Mongolia al centro di una nuova sfida tra il Dalai Lama e la Cina
+  [1 testate] ANSA: Il 2027 salutato dalle stelle cadenti, regala un'eclissi di Sole
+  [1 testate] Open: Il capo dell’Ai di Meta sbugiarda Zuckerberg: «Esseri umani ritardati: così lavoratori e imprenditori saranno sostituiti»
+SEZIONE Italia: 6 articoli su 6
+FEED ANSA Mondo: 26 voci
+FEED BBC World: 34 voci
+FEED Al Jazeera: 25 voci
+FEED France 24: 24 voci
+FEED DW: 12 voci
+ERRORE https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire: HTTPError: 403 Client Error: Forbidden for url: https://www.france24.com/en/europe/20261230-russian-missile-attack-hits-kyiv-hours-before-new-year-ceasefire
+  [3 testate] France 24: Russian missile attack pummels Ukraine hours before New Year ceasefire
+  [2 testate] BBC World: Trump says US talking to Cuba 'on daily basis' after strikes
+  [2 testate] BBC World: Cubans tell of anxiety and fears over what could follow US strikes
+  [2 testate] Al Jazeera: German police suspect Leverkusen explosion that killed eight was deliberate
+  [2 testate] DW: Hasina's failed return poses a dilemma for India
+ERRORE https://www.france24.com/en/widespread-power-cuts-as-russia-strikes-ahead-of-truce: HTTPError: 403 Client Error: Forbidden for url: https://www.france24.com/en/widespread-power-cuts-as-russia-strikes-ahead-of-truce
+  [2 testate] France 24: Widespread power cuts as Russia strikes ahead of truce
+SEZIONE Mondo: 6 articoli su 6
 FEED RNZ Pacific: 17 voci
 FEED Global Voices Caraibi: 15 voci
-FEED Global Voices Italia: 10 voci
 ERRORE Eurasianet (feed): HTTPError: 404 Client Error: Not Found for url: https://eurasianet.org/feed
 FEED Eurasianet: 0 voci
-SEZIONE Mondo: 0 articoli
+SEZIONE Mondo lontano: 0 articoli su 3
 FEED AeroTime: 100 voci
 FEED Simple Flying: 10 voci
 FEED ItaliaVola: 21 voci
-SEZIONE Aviazione: 2 articoli
+  [1 testate] AeroTime: flydubai hijacking suspect ‘prepared video material promoting Al-Qaeda’
+  [1 testate] Simple Flying: Here's How Much A First Class Ticket On Singapore Airlines' Airbus A380 Actually Costs
+SEZIONE Aviazione: 2 articoli su 2
 FEED BadTaste: 20 voci
 FEED Deadline: 12 voci
 FEED Variety: 10 voci
-SEZIONE Cinema e serie TV: 2 articoli
+  [1 testate] BadTaste: Dopo la notte – La tragedia di Crans-Montana: la docuserie Sky su l'incendio di Capodanno e il dopo
+  [1 testate] Deadline: French Box Office Rebounds In 2026 As Admissions Hit 190M; ‘Spider-Man: Brand New Day’ & ‘The ‘Odyssey’ Top Chart
+SEZIONE Cinema e serie TV: 2 articoli su 2
 FEED VGC: 10 voci
 FEED Eurogamer: 100 voci
-SEZIONE Gaming: 1 articoli
+  [1 testate] VGC: Intergalactic: The Heretic Prophet could mark Naughty Dog’s biggest creative risk in decades
+SEZIONE Gaming: 1 articoli su 1
 FEED Ars Technica: 20 voci
 FEED The Register: 50 voci
-SEZIONE Software: 0 articoli
-TOTALE: 14 articoli, 3828 parole, 21 pagine
+SEZIONE Software: 0 articoli su 1
+TOTALE: 22 articoli, 5155 parole, 27 pagine
