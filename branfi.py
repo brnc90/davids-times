@@ -23,7 +23,12 @@ def log(msg):
     REPORT.append(msg)
 
 def get(url, **kw):
-    r = requests.get(url, headers=UA, timeout=25, **kw)
+    for tentativo in range(4):
+        r = requests.get(url, headers=UA, timeout=25, **kw)
+        if r.status_code != 429 or tentativo == 3:
+            break
+        attesa = r.headers.get("Retry-After", "")
+        time.sleep(min(int(attesa) if attesa.isdigit() else 10 * (tentativo + 1), 60))
     r.raise_for_status()
     return r
 
@@ -243,6 +248,16 @@ def chiavi(titolo, paragrafi):
         out.append("c:" + hashlib.sha1(corpo.encode()).hexdigest()[:16])
     return out
 
+INUTILI = re.compile(r"(listen to (this |the )?(article|story)|ascolta (l'articolo|la notizia|questo articolo)|"
+                     r"\b\d+\s*min(ute)?s? (read|listen|di lettura)\b|tempo di lettura:?\s*\d+\s*min\w*)[\s:.|\-–]*", re.I)
+
+def pulisci(paragrafi):
+    return [q for q in (INUTILI.sub("", p).strip() for p in paragrafi) if len(q) > 25]
+
+def giorno_mese(data):
+    d = datetime.strptime(data[:10], "%Y-%m-%d")
+    return f"{d.day} {MESI[d.month-1]}"
+
 def pertinente(sez, titolo, link, paragrafi):
     """Controlla di che luogo parla l'articolo, non chi lo pubblica."""
     if not sez.get("luoghi"):
@@ -275,7 +290,8 @@ def sezione(sez, cfg, visti):
             tutto = f"{titolo} {link}".lower()
             if any(k in tutto for k in gossip):
                 continue
-            lista.append({"titolo": titolo, "link": link, "fonte": fonte["nome"], "posto": posto, "radici": radici(titolo),
+            giorno_voce = datetime.fromtimestamp(calendar.timegm(quando), ZoneInfo("Europe/Rome")).strftime("%Y-%m-%d") if quando else None
+            lista.append({"data": giorno_voce, "titolo": titolo, "link": link, "fonte": fonte["nome"], "posto": posto, "radici": radici(titolo),
                           "riassunto": riassunto(v), "solo_titolo": bool(fonte.get("telegram")) and not fonte.get("dominio"),
                           "da_pagina": v.get("da_pagina", False), "politica": any(k in tutto for k in politica)})
         code.append(lista)
@@ -301,6 +317,10 @@ def sezione(sez, cfg, visti):
     if garantita:
         prima = next((c for c in tutte if c["fonte"] == garantita), None)
         ordine = ([prima] if prima else []) + [c for c in ordine if c["fonte"] != garantita]
+    if sez.get("prima"):
+        in_cima = [c for c in tutte if not c["solo_titolo"]
+                   and re.search(sez["prima"], c["titolo"] + " " + " ".join(c["riassunto"]), re.I)]
+        ordine = in_cima + [c for c in ordine if c not in in_cima]
     scelti, per_fonte, per_luogo = [], {}, {}
 
     def prepara(c):
@@ -313,9 +333,10 @@ def sezione(sez, cfg, visti):
             if not data or data < limite:
                 log(f"  SCARTATO (vecchio o senza data) {c['fonte']}: {c['titolo']}")
                 return None
+        paragrafi = pulisci(paragrafi)
         completo = sum(len(p.split()) for p in paragrafi) >= 80
         if not completo:
-            paragrafi = c["riassunto"]
+            paragrafi = pulisci(c["riassunto"])
         if sum(len(p.split()) for p in paragrafi) < 30:
             log(f"  SCARTATO (testo non leggibile) {c['fonte']}: {c['link']}")
             return None
@@ -325,7 +346,7 @@ def sezione(sez, cfg, visti):
         if any(k in visti for k in chiavi(c["titolo"], paragrafi)):
             log(f"  SCARTATO (già uscito) {c['fonte']}: {c['titolo']}")
             return None
-        return {"c": c, "paragrafi": paragrafi, "immagine": immagine, "completo": completo,
+        return {"c": c, "data": c["data"] or data, "paragrafi": paragrafi, "immagine": immagine, "completo": completo,
                 "impronta": impronta(c["titolo"], paragrafi)}
 
     for c in ordine:
@@ -365,6 +386,8 @@ def sezione(sez, cfg, visti):
         brevi = taglia(p["paragrafi"], cfg["parole_per_articolo"])
         art = {"titolo": c["titolo"], "link": c["link"], "fonte": c["fonte"], "testo": brevi,
                "tagliato": len(brevi) < len(p["paragrafi"]), "foto": None}
+        if p["data"] and p["data"][:10] != datetime.now(ZoneInfo("Europe/Rome")).strftime("%Y-%m-%d"):
+            art["data"] = giorno_mese(p["data"])
         if p["immagine"] and not scelti:
             art["foto"] = safe("foto", lambda: img_uri(p["immagine"]), None)
         scelti.append(art)
@@ -450,7 +473,7 @@ def a_blocchi(x, n=50):
     for i in range(0, len(x), n):
         yield x[i:i + n]
 
-def compleanni(oggi, totale=15, italiani=5):
+def compleanni(oggi, totale=15, italiani=5, classifica=True):
     """Persone in vita nate oggi, dalle più note (voci in più lingue) con almeno `italiani` italiani."""
     persone = {}
     for li in pagina_nati(oggi):
@@ -464,13 +487,22 @@ def compleanni(oggi, totale=15, italiani=5):
             anno, resto = int(anno_padre.group(1)), testo_li
         else:
             continue
-        link = next((a["title"] for a in li.find_all("a") if a.get("title") and not a["title"].isdigit()), None)
+        link = next((a["title"] for a in li.find_all("a") if a.get("title") and not re.match(r"Nati n|\d", a["title"])
+                     and "non esiste" not in a["title"] and a.get_text(strip=True) and a.get_text(strip=True) in testo_li), None)
         if not link or "†" in testo_li or oggi.year - anno > 105 or "," not in resto:
             continue
         nome, ruolo = resto.split(",", 1)
         persone[link] = {"nome": nome.strip(), "eta": oggi.year - anno, "ruolo": ruolo.strip(" ;."),
                          "italiano": bool(re.search(r"\bitalian[oaie]\b", ruolo))}
     log(f"COMPLEANNI: {len(persone)} candidati")
+    def riga(p):
+        return f"{p['nome']}, {p['eta']} anni, {p['ruolo']}"
+    if not classifica:  # piano di riserva: nomi presi dall'elenco, senza ordine di notorietà
+        it = [p for p in persone.values() if p["italiano"]]
+        al = [p for p in persone.values() if not p["italiano"]]
+        sparsi = lambda x, n: x[::max(1, len(x) // max(1, n))][:n]
+        scelti = sparsi(it, italiani)
+        return [riga(p) for p in scelti + sparsi(al, totale - len(scelti))]
     qid = {}
     for gruppo in a_blocchi(list(persone)):
         q = {"action": "query", "format": "json", "titles": "|".join(gruppo), "prop": "pageprops",
@@ -481,7 +513,7 @@ def compleanni(oggi, totale=15, italiani=5):
             titolo = indietro.get(p["title"], p["title"])
             if titolo in persone and "pageprops" in p:
                 qid[p["pageprops"]["wikibase_item"]] = titolo
-        time.sleep(0.2)
+        time.sleep(1)
 
     def wikidata(ids, props):
         q = {"action": "wbgetentities", "ids": "|".join(ids), "props": props, "format": "json"}
@@ -491,7 +523,7 @@ def compleanni(oggi, totale=15, italiani=5):
         for i, ent in wikidata(gruppo, "sitelinks").items():
             persone[qid[i]]["fama"] = len(ent.get("sitelinks", {}))
             persone[qid[i]]["qid"] = i
-        time.sleep(0.2)
+        time.sleep(1)
     ordinati = sorted((p for p in persone.values() if "qid" in p), key=lambda p: -p["fama"])
     # Secondo controllo sui più noti: scarta chi su Wikidata ha una data di morte.
     finalisti = [p for p in ordinati if p["italiano"]][:12] + [p for p in ordinati if not p["italiano"]][:30]
@@ -504,7 +536,7 @@ def compleanni(oggi, totale=15, italiani=5):
     altri = sorted((p for p in vivi if p not in scelti), key=lambda p: -p["fama"])
     scelti += altri[:totale - len(scelti)]
     log(f"COMPLEANNI: {len(scelti)} scelti, {sum(p['italiano'] for p in scelti)} italiani")
-    return [f"{p['nome']}, {p['eta']} anni, {p['ruolo']}" for p in sorted(scelti, key=lambda p: -p["fama"])]
+    return [riga(p) for p in sorted(scelti, key=lambda p: -p["fama"])]
 
 def bandiere(oggi):
     q = f"""SELECT DISTINCT ?fLabel ?d WHERE {{ ?f wdt:P31/wdt:P279* wd:Q14660; p:P571/psv:P571 ?v.
@@ -619,6 +651,23 @@ def arricchisci(r, voce_wiki, aeroporto):
         r["scheda"] = safe("scheda aeroporto", lambda: scheda_aeroporto(ent, voce_wiki["titolo"]), "")
     log(f"ATLANTE {r['titolo']}: mappa {'sì' if r['mappa'] else 'no'}, scheda {'sì' if r.get('scheda') else 'no'}")
 
+# ---------- Motto dai film ----------
+def frase_del_giorno(frasi, storico, giorno):
+    """Una frase diversa ogni giorno; quelle usate restano segnate nello storico."""
+    chiave = lambda f: "f:" + hashlib.sha1(f[0].encode()).hexdigest()[:12]
+    di_oggi = [f for f in frasi if storico.get(chiave(f)) == giorno]
+    nuove = sorted((f for f in frasi if chiave(f) not in storico), key=chiave)
+    if di_oggi:
+        scelta = di_oggi[0]
+    elif nuove:
+        scelta = nuove[0]
+    else:
+        log("FRASI ESAURITE: aggiungerne di nuove in config.yaml")
+        scelta = min(frasi, key=lambda f: storico.get(chiave(f), 0))
+    storico[chiave(scelta)] = giorno
+    log(f"FRASI ancora da usare: {max(0, len(nuove) - (0 if di_oggi else 1))}")
+    return f"“{scelta[0]}” — {scelta[1]} ({scelta[2]})"
+
 # ---------- Impaginazione ----------
 def articolo(a):
     foto = f'<img src="{a["foto"]}">' if a.get("foto") else ""
@@ -630,7 +679,10 @@ def articolo(a):
     if a.get("mappa"):  # rubriche col globo: tutta larghezza, foto e mappa affiancate
         classe = ' class="largo"'
         foto = f'<div class="coppia">{foto}{a["mappa"]}</div>'
-    return f'<article{classe}>{occhio}<h3>{E(a["titolo"])}</h3>{fonte}{a.get("scheda", "")}{foto}{corpo}</article>'
+    data = f'<div class="quando">{E(a["data"])}</div>' if a.get("data") else ""
+    if a.get("nuova"):
+        classe = ' class="largo nuova"'
+    return f'<article{classe}>{occhio}<h3>{E(a["titolo"])}</h3>{fonte}{data}{a.get("scheda", "")}{foto}{corpo}</article>'
 
 def elenco(titolo, righe):
     if not righe:
@@ -659,12 +711,12 @@ def componi(cfg, data_lunga, notizie, atlante, oggi_storia, soluzione, post=""):
     article{{margin-bottom:3mm}} p{{margin:0 0 1mm;text-align:justify;hyphens:auto;orphans:2;widows:2}}
     .fonte,.occhio{{font:700 5.8pt 'Libre Franklin',Arial,sans-serif;text-transform:uppercase;margin-bottom:1mm;break-after:avoid}}
     .occhio{{border-bottom:.5pt solid #000}} img{{width:100%;margin-bottom:1mm}}
-    .largo{{column-span:all}} .coppia{{display:flex;gap:2mm;align-items:center;justify-content:center;break-inside:avoid;margin-bottom:1mm}}
+    .largo{{column-span:all}} .nuova{{break-before:page}} .quando{{font-size:6.2pt;font-style:italic;margin-bottom:1mm}} .motto{{font-style:italic;font-size:6.6pt;padding:0 1mm .8mm}} .coppia{{display:flex;gap:2mm;align-items:center;justify-content:center;break-inside:avoid;margin-bottom:1mm}}
     .coppia img:not(.globo){{flex:1;min-width:0;max-height:42mm;object-fit:contain;margin:0}} .coppia .globo{{width:24mm;flex:none;margin:0}}
     .globo{{display:block;width:60%;margin:1mm auto;break-inside:avoid}} .scheda{{break-inside:avoid}} .scheda p{{text-align:left}}
     ul{{margin:0;padding-left:3mm}} li{{margin-bottom:1mm}} .brevi{{margin-bottom:1.3mm}} .brevi h3{{font-size:8pt;margin:0}} .brevi .occhio{{margin-bottom:.4mm}} .indice+.cols{{break-before:page}}"""
     brevi = "".join(f'<article class="brevi"><div class="occhio">{E(s)}</div><h3>{E(a[0]["titolo"])}</h3></article>' for s, a in notizie if a)
-    corpo = f'<header><h1>{E(cfg["giornale"])}</h1><div class="data">{E(data_lunga)} · {E(cfg["motto"])}</div></header><div class="indice">{brevi}</div>'
+    corpo = f'<header><h1>{E(cfg["giornale"])}</h1><div class="data">{E(data_lunga)}</div><div class="motto">{E(cfg["motto"])}</div></header><div class="indice">{brevi}</div>'
     blocchi = []
     for s, a in notizie:
         blocchi.append((s, "".join(articolo(x) for x in a)))
@@ -688,7 +740,7 @@ def stampa(pagina, titoli, out):
         p.evaluate("() => document.fonts.ready")
         pdf = p.pdf(prefer_css_page_size=True, print_background=True, display_header_footer=True,
                     header_template="<span></span>",
-                    footer_template='<div style="font-size:6px;width:100%;text-align:center"><span class="pageNumber"></span> / <span class="totalPages"></span></div>',
+                    footer_template='<div style="font-size:6px;width:100%;display:flex;justify-content:space-between;padding:0 4mm"><span>The Branfi Morning Times</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
                     margin={"top": "4mm", "bottom": "6mm", "left": "4mm", "right": "4mm"})
         br.close()
     lettore, scrittore = PdfReader(io.BytesIO(pdf)), PdfWriter()
@@ -744,10 +796,11 @@ def main():
     args.publish_dir.mkdir(parents=True, exist_ok=True)
     storico = args.publish_dir / "history.json"
     vecchio = safe("storico", lambda: json.loads(storico.read_text()), {}) if storico.exists() else {}
-    vecchio = {k: v for k, v in vecchio.items() if isinstance(v, int) and 0 < giorno - v < 7} if isinstance(vecchio, dict) else {}
+    vecchio = {k: v for k, v in vecchio.items() if isinstance(v, int) and (k.startswith("f:") or 0 < giorno - v < 7)} if isinstance(vecchio, dict) else {}
+    cfg["motto"] = safe("frase", lambda: frase_del_giorno(cfg["frasi"], vecchio, giorno), cfg.get("motto", ""))
     visti = set(vecchio)
 
-    log(f"VERSIONE 10, generato il {oggi:%d/%m/%Y %H:%M}")
+    log(f"VERSIONE 11, generato il {oggi:%d/%m/%Y %H:%M}")
     notizie = [(s["titolo"], sezione(s, cfg, visti)) for s in cfg["sezioni"]]
     post = safe("Dal Post", lambda: dal_post(cfg, visti), "")
     pag = safe("pagina del giorno", lambda: pagina_del_giorno(oggi), {})
@@ -759,7 +812,9 @@ def main():
     atlante += elenco("Bandiere nate oggi", safe("bandiere", lambda: bandiere(oggi), []))
     for nome, chiave, controllo in (("Luogo remoto", "luoghi_remoti", None), ("Confini strani", "confini_strani", None), ("Aeroporto del giorno", "aeroporti", "aeroport")):
         r = rubrica(nome, cfg[chiave], giorno, controllo)
-        atlante += articolo(r) if r else ""
+        if r:
+            r["nuova"] = bool(atlante)
+            atlante += articolo(r)
     q = safe("quiz", lambda: quiz(cfg["quiz_bandiere"], giorno), None)
     soluzione = ""
     if q:
@@ -767,7 +822,7 @@ def main():
         soluzione = f'<article><div class="occhio">Soluzione bandiera</div><h3>{E(q["nome"])}</h3>{q["mappa"]}</article>'
     eventi = elenco(f"{oggi.day} {MESI[oggi.month-1]} nella storia", accadde(pag))
 
-    eventi += elenco("Compleanni di oggi", safe("compleanni", lambda: compleanni(oggi), []))
+    eventi += elenco("Compleanni di oggi", safe("compleanni", lambda: compleanni(oggi), []) or safe("compleanni di riserva", lambda: compleanni(oggi, classifica=False), []))
 
     totale = sum(len(a) for _, a in notizie)
     if not totale:
