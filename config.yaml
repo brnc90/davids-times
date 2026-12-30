@@ -7,7 +7,7 @@ canale_post: "ilpostgram"   # canale non ufficiale: solo titoli e anteprime
 notizie_post: 8
 testate_per_politica: 3   # la politica passa solo se ne parlano almeno tante testate
 filtro_politica: ["/politica", "governo", "meloni", "schlein", "salvini", "parlamento", "senato", "ministro", "elezioni", "referendum", "partito", "consiglio comunale", "assessore"]
-filtro_gossip: ["gossip", "fidanzat", "divorzi", "red carpet", "outfit", "dating", "girlfriend", "boyfriend", "promo code", "best deals", "oroscopo"]
+filtro_gossip: ["grande fratello", "gf vip", "isola dei famosi", "temptation island", "uomini e donne", "gossip", "fidanzat", "divorzi", "red carpet", "outfit", "dating", "girlfriend", "boyfriend", "promo code", "best deals", "oroscopo"]
 
 sezioni:
   - titolo: "Palermo"
@@ -19,7 +19,7 @@ sezioni:
     fonti:
       - {nome: "PalermoToday", feed: "https://www.palermotoday.it/rss", sito: "https://www.palermotoday.it/"}
       - {nome: "BlogSicilia", feed: "https://www.blogsicilia.it/palermo/feed/", sito: "https://www.blogsicilia.it/palermo/"}
-      - {nome: "Giornale di Sicilia", feed: "https://gds.it/feed/", sito: "https://palermo.gds.it/"}
+      - {nome: "LiveSicilia", feed: "https://livesicilia.it/feed/", sito: "https://livesicilia.it/palermo/"}
   - titolo: "Mantova"
     articoli: 5
     senza_politica: true
@@ -42,7 +42,7 @@ sezioni:
       - {nome: "Il Post (Telegram)", telegram: "ilpostgram"}
       - {nome: "Open", feed: "https://www.open.online/feed/", sito: "https://www.open.online/"}
       - {nome: "AGI Cronaca", feed: "https://www.agi.it/cronaca/rss", sito: "https://www.agi.it/"}
-      - {nome: "il Giornale", feed: "https://www.ilgiornale.it/rss.xml", sito: "https://www.ilgiornale.it/"}
+      - {nome: "il Giornale", pagina: "https://www.ilgiornale.it/", percorso: "/news/"}
       - {nome: "Tgcom24", feed: "https://www.tgcom24.mediaset.it/rss/cronaca.xml", sito: "https://www.tgcom24.mediaset.it/cronaca/"}
   - titolo: "Mondo"
     articoli: 6
@@ -54,17 +54,19 @@ sezioni:
       - {nome: "Al Jazeera", feed: "https://www.aljazeera.com/xml/rss/all.xml", sito: "https://www.aljazeera.com/"}
       - {nome: "France 24", feed: "https://www.france24.com/en/rss", sito: "https://www.france24.com/en/"}
       - {nome: "DW", feed: "https://rss.dw.com/rdf/rss-en-world", sito: "https://www.dw.com/en/"}
-      - {nome: "ISPI", telegram: "ispionline", dominio: "ispionline.it"}
+      - {nome: "ISPI", telegram: "ispionline", dominio: "ispionline.it", ore: 96}
   - titolo: "Mondo lontano"
     articoli: 5
-    ore: 120
     luoghi: ["pacific", "pacifico", "caraib", "caribbean", "fiji", "figi", "samoa", "tonga", "vanuatu", "kiribati", "tuvalu", "nauru", "palau", "marshall", "micronesia", "solomon", "salomone", "papua", "bougainville", "new caledonia", "nuova caledonia", "polynesia", "polinesia", "tahiti", "cook islands", "isole cook", "niue", "tokelau", "wallis", "pitcairn", "guam", "mariana", "norfolk", "rapa nui", "jamaica", "giamaica", "haiti", "cuba", "dominica", "barbados", "trinidad", "tobago", "bahamas", "grenada", "saint lucia", "st\\\\.? lucia", "santa lucia", "st\\\\.? vincent", "antigua", "barbuda", "st\\\\.? kitts", "nevis", "anguilla", "montserrat", "aruba", "cura[cç]ao", "bonaire", "sint maarten", "cayman", "turks and caicos", "virgin islands", "isole vergini", "bermuda", "martinique", "martinica", "guadeloupe", "guadalupa", "puerto rico", "porto ?rico", "falkland", "st\\\\.? helena", "sant'elena", "tristan", "seychelles", "mauritius", "comoros", "comore", "maldiv", "socotra", "greenland", "groenlandia", "faroe", "far[oø]er", "svalbard"]
     escludi_titolo: ["florida", "miami", "broward", "new york", "toronto", "london", "diaspora"]
+    ore: 240
+    max_per_fonte: 2
+    max_per_luogo: 2
     fonti:
-      - {nome: "RNZ Pacific", feed: "https://www.rnz.co.nz/rss/pacific.xml", sito: "https://www.rnz.co.nz/international/pacific-news"}
+      - {nome: "RNZ Pacific", feed: "https://www.rnz.co.nz/rss/pacific.xml", riserva: "https://www.rnz.co.nz/international/pacific-news", percorso: "/news/pacific/"}
       - {nome: "Global Voices Caraibi", feed: "https://globalvoices.org/-/world/caribbean/feed/", sito: "https://globalvoices.org/"}
       - {nome: "Islands Business", feed: "https://islandsbusiness.com/feed/", sito: "https://islandsbusiness.com/"}
-      - {nome: "Caribbean National Weekly", feed: "https://www.caribbeannationalweekly.com/feed/", sito: "https://www.caribbeannationalweekly.com/"}
+      - {nome: "Caribbean National Weekly", feed: "https://www.caribbeannationalweekly.com/feed/", riserva: "https://www.caribbeannationalweekly.com/"}
   - titolo: "Aviazione"
     articoli: 5
     ore: 72
@@ -110,33 +112,33 @@ confini_strani: [Baarle-Hertog, Büsingen am Hochrhein, Campione d'Italia, Llív
 aeroporti: [Aeroporto di Lukla, Aeroporto di Barra, Aeroporto di Saba, Aeroporto di Gibilterra, Aeroporto di Courchevel, Aeroporto di Paro, Aeroporto di Madera, Aeroporto di Sant'Elena, Aeroporto di Gustavia, Aeroporto di Toncontín, Aeroporto di Svalbard, Aeroporto di Funafuti, Aeroporto di Gisborne, Aeroporto di Daocheng Yading, Aeroporto Principessa Giuliana, Aeroporto di Narsarsuaq, Aeroporto di Qamdo Bamda, Aeroporto di Vágar, Aeroporto di Pantelleria, Aeroporto di Lampedusa]
 # Solo territori e regioni: nessuno dei 197 Stati. [nome, nome del file bandiera su Wikimedia Commons]
 quiz_bandiere:
-  - [Bermuda, Flag of Bermuda]
-  - [Groenlandia, Flag of Greenland]
-  - [Isole Fær Øer, Flag of the Faroe Islands]
-  - [Isole Åland, Flag of Åland]
-  - [Isola di Man, Flag of the Isle of Man]
-  - [Jersey, Flag of Jersey]
-  - [Guernsey, Flag of Guernsey]
-  - [Aruba, Flag of Aruba]
-  - [Curaçao, Flag of Curaçao]
-  - [Sint Maarten, Flag of Sint Maarten]
-  - [Nunavut, Flag of Nunavut]
-  - [Yukon, Flag of Yukon]
-  - [Polinesia Francese, Flag of French Polynesia]
-  - [Isole Cayman, Flag of the Cayman Islands]
-  - [Anguilla, Flag of Anguilla]
-  - [Montserrat, Flag of Montserrat]
-  - [Isole Falkland, Flag of the Falkland Islands]
-  - [Isole Pitcairn, Flag of the Pitcairn Islands]
-  - [Tokelau, Flag of Tokelau]
-  - [Guam, Flag of Guam]
-  - [Samoa Americane, Flag of American Samoa]
-  - [Isole Marianne Settentrionali, Flag of the Northern Mariana Islands]
-  - [Isola Norfolk, Flag of Norfolk Island]
-  - [Isola di Natale, Flag of Christmas Island]
-  - [Bonaire, Flag of Bonaire]
-  - [Saba, Flag of Saba]
-  - [Sint Eustatius, Flag of Sint Eustatius]
-  - [Hong Kong, Flag of Hong Kong]
-  - [Macao, Flag of Macau]
-  - [Isole Vergini Britanniche, Flag of the British Virgin Islands]
+  - [Bermuda, Flag of Bermuda, [32.3, -64.8]]
+  - [Groenlandia, Flag of Greenland, [72, -40]]
+  - [Isole Fær Øer, Flag of the Faroe Islands, [62, -6.9]]
+  - [Isole Åland, Flag of Åland, [60.2, 20]]
+  - [Isola di Man, Flag of the Isle of Man, [54.2, -4.5]]
+  - [Jersey, Flag of Jersey, [49.2, -2.1]]
+  - [Guernsey, Flag of Guernsey, [49.45, -2.6]]
+  - [Aruba, Flag of Aruba, [12.5, -70]]
+  - [Curaçao, Flag of Curaçao, [12.2, -69]]
+  - [Sint Maarten, Flag of Sint Maarten, [18.04, -63.06]]
+  - [Nunavut, Flag of Nunavut, [70, -90]]
+  - [Yukon, Flag of Yukon, [64, -135]]
+  - [Polinesia Francese, Flag of French Polynesia, [-17.6, -149.5]]
+  - [Isole Cayman, Flag of the Cayman Islands, [19.3, -81.25]]
+  - [Anguilla, Flag of Anguilla, [18.22, -63.05]]
+  - [Montserrat, Flag of Montserrat, [16.74, -62.19]]
+  - [Isole Falkland, Flag of the Falkland Islands, [-51.7, -59]]
+  - [Isole Pitcairn, Flag of the Pitcairn Islands, [-25.07, -130.1]]
+  - [Tokelau, Flag of Tokelau, [-9.2, -171.85]]
+  - [Guam, Flag of Guam, [13.45, 144.78]]
+  - [Samoa Americane, Flag of American Samoa, [-14.3, -170.7]]
+  - [Isole Marianne Settentrionali, Flag of the Northern Mariana Islands, [15.2, 145.75]]
+  - [Isola Norfolk, Flag of Norfolk Island, [-29.04, 167.95]]
+  - [Isola di Natale, Flag of Christmas Island, [-10.45, 105.69]]
+  - [Bonaire, Flag of Bonaire, [12.15, -68.27]]
+  - [Saba, Flag of Saba, [17.63, -63.23]]
+  - [Sint Eustatius, Flag of Sint Eustatius, [17.49, -62.98]]
+  - [Hong Kong, Flag of Hong Kong, [22.32, 114.17]]
+  - [Macao, Flag of Macau, [22.2, 113.54]]
+  - [Isole Vergini Britanniche, Flag of the British Virgin Islands, [18.42, -64.62]]
