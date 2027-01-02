@@ -1,141 +1,137 @@
-FRASI ancora da usare: 103
-VERSIONE 11, generato il 01/01/2027 06:09
+FRASI ancora da usare: 102
+VERSIONE 11, generato il 02/01/2027 05:55
 FEED PalermoToday: 25 voci
 FEED BlogSicilia: 20 voci
 FEED LiveSicilia: 25 voci
-  SCARTATO (altro luogo) PalermoToday: Piazza Napoleone Colajanni e via Imera, via libera in Giunta ai progetti di rigenerazione urbana
-  SCARTATO (altro luogo) PalermoToday: Borgo Nuovo, raid nella sede della circoscrizione: cassaforte divelta e stanza dei vigili vandalizzata
-  [2 testate] BlogSicilia: Capodanno al Teatro Massimo di Palermo, il debutto di Matheuz scelto dall’orchestra: i due concerti e il programma
-  SCARTATO (altro luogo) LiveSicilia: Qualche ora a Villa Sofia, luci e ombre della sanità siciliana
-  SCARTATO (altro luogo) PalermoToday: Ultimo dell'anno in corsia per i clown di "Chi ama la Sicilia": il bilancio del 2026 tra sorrisi e laboratori coi piccoli pazienti
-  SCARTATO (altro luogo) PalermoToday: Da anni in via Demetrio Camarda, via Comella e parte di via Libero Grassi i marciapiedi sono impraticabili
-  [3 testate] BlogSicilia: Botti illegali a Palermo, sequestrati oltre 54 chili: due denunciati
-  [2 testate] LiveSicilia: Rapina al minimarket, arrestato un quinto giovane
-  [1 testate] PalermoToday: Clinic spagnolo e inviti per la Spagna: la Titans FC chiude il 2026 con una doppia soddisfazione
-  SCARTATO (altro luogo) BlogSicilia: Borgo Nuovo, nuovo raid alla circoscrizione, la gang fa i bisogni nelle stanze
-  [3 testate] LiveSicilia: Ricercato internazionale arrestato mentre è in crociera
-  candidati dopo i filtri: 63
+  [1 testate] PalermoToday: Primo giorno di Monreale Capitale italiana del libro, aperto il nuovo portale online
+  SCARTATO (altro luogo) PalermoToday: Incidente in via Leonardo da Vinci, auto sbanda e si ribalta vicino ai binari del tram
+  [2 testate] BlogSicilia: Drammatico incidente stradale a Palermo, muore un uomo di 41 anni
+  [3 testate] LiveSicilia: Capodanno a Palermo, boom di ascolti. Schifani: “Visibilità per la Sicilia”
+  [1 testate] PalermoToday: Capodanno a Terrasini, pienone in piazza e applausi per Amedeo Minghi
+  [1 testate] PalermoToday: "Palermo merita di risplendere davanti al mondo intero"
+  candidati dopo i filtri: 60
 SEZIONE Palermo: 5 articoli su 5
 FEED MantovaUno: 10 voci
 FEED La Voce di Mantova: 10 voci
 FEED Il Giorno Mantova: 25 voci
+  SCARTATO (altro luogo) MantovaUno: Attacco su vasta scala di Usa e Israele contro l’Iran, è incubo escalation
+  [1 testate] La Voce di Mantova: “In dla botega dal scarpolìn, tra scarpe e poesie” racconto di lavoro e di vita nel libro di Weiner Mazza e Claudio Speziali
   SCARTATO (vecchio o senza data) Il Giorno Mantova: La lite nel giorno di Natale: 26enne picchia lo zio e minaccia di accoltellarlo, arrestato dai carabinieri
-  SCARTATO (altro luogo) MantovaUno: Mattarella, discorso di fine anno 2026: il testo integrale
-  SCARTATO (altro luogo) La Voce di Mantova: Powerchair Sport – Macron Warriors, un anno da protagonisti. Merlino: “La nostra vittoria va oltre il campo”
+  SCARTATO (altro luogo) MantovaUno: Usa e Israele attaccano l’Iran, scatta operazione ‘Vera Alleanza’: nel mirino i leader e gli impianti nucleari
+  [1 testate] La Voce di Mantova: Tra storia e tradizione, piatti e usanze da portare sulla tavola nell’Oltrepo’ Mantovano
   SCARTATO (vecchio o senza data) Il Giorno Mantova: Rissa tra venti persone a Goito: tre giovani feriti. Il motivo? All’origine di tutto il tentativo di molestare una ragazza
-  [1 testate] La Voce di Mantova: Calcio a 5 Serie A2 Elite – Saviatesta da guinness, il sogno continua. Rondelli: “Siamo un vanto per la città”
+  SCARTATO (altro luogo) MantovaUno: La ‘madre di tutte le bombe’ contro l’Iran, gli Usa lanciano la Gbu-43
+  [1 testate] La Voce di Mantova: Storia dell’arte e giovani talenti negli eventi alla Galleria del Premio
   SCARTATO (vecchio o senza data) Il Giorno Mantova: “Il vicino mi spia”, ma le telecamere sono finte: 42enne ubriaco aggredisce medici e carabinieri in pronto soccorso
-  SCARTATO (altro luogo) MantovaUno: Massimo Caputi saluta il 2026 nel ricordo di Roberta Sciubba: “Mi hai portato via l’amore della mia vita”
-  SCARTATO (altro luogo) La Voce di Mantova: Basket Serie B Interregionale – Orgoglio Stings. Gattone: “Non ci accontentiamo”
+  [1 testate] La Voce di Mantova: Vigili del fuoco, in pensione il capo reparto Nicola Miglioli
   SCARTATO (vecchio o senza data) Il Giorno Mantova: Natale di fuoco nel Mantovano: due incendi in poche ore, intossicati due anziani
-  SCARTATO (altro luogo) MantovaUno: Mattarella, il discorso di fine anno: “Stagione difficile, no alle cannoniere”. L’appello ai giovani: “Abbiamo bisogno di voi”
-  SCARTATO (altro luogo) La Voce di Mantova: Sci – Master Day e Fondazione Grade: lo sport scende in pista per solidarietà
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Mantova, aggredisce medico e carabinieri: arrestato un 42enne di Ostiglia
-  SCARTATO (altro luogo) MantovaUno: Crans Montana, si dimette il capo dei vigili del fuoco a un anno dalla strage: “Troppo dolore”
-  SCARTATO (doppione) La Voce di Mantova: Calcio Serie B – Il pagellone del Mantova: Castellini al top, Tomasevic è la rivelazione
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Cerca un secondo lavoro online per arrotondare lo stipendio e viene truffato: perde 10mila euro
-  SCARTATO (altro luogo) MantovaUno: Decollare nel 2027 e atterrare nel 2026, viaggio indietro nel tempo per almeno 37 voli (e non è un film)
-  SCARTATO (altro luogo) La Voce di Mantova: Calcio Eccellenza – Lo Sporting Castellana corre ai ripari: preso il portiere Zorzi
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Guidizzolo, truffa per l’acquisto di pellet: due denunciati
-  SCARTATO (altro luogo) MantovaUno: Crans Montana, rimossi i teli attorno al memoriale dopo le proteste
-  [1 testate] La Voce di Mantova: I Carabinieri incontrano gli studenti della scuola primaria di Cerlongo per promuovere la cultura della legalità
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Mantova, insulta e colpisce medico in Pronto soccorso: denunciata 48enne
-  SCARTATO (altro luogo) MantovaUno: Rivalta, il Presepe sul Mincio incanta tra giochi di luce e memoria del passato
-  [1 testate] La Voce di Mantova: Carabinieri: ultimo giorno di servizio oggi per il luogotenente Perroni e l’appuntato scelto Salerno
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Mantova, paziente dà fuoco a un lettino all’ospedale di Castiglione delle Stiviere
-  SCARTATO (altro luogo) MantovaUno: Gonzaga, Fiera Millenaria: la minoranza: «Nessuna cifra errata, i dati vengono dagli atti ufficiali»
-  SCARTATO (altro luogo) La Voce di Mantova: Tennis tavolo – Brunetti, è festa a tutto campo. Sciannimanico: “Competitivi anche grazie al vivaio”
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: “Venite, mia figlia si è fatta male al polso..”, ma la casa è invasa dal monossido: famiglia salvata in extremis
-  SCARTATO (altro luogo) MantovaUno: Perugia, anziana e badante morte in casa: ipotesi entrambe soffocate
-  SCARTATO (altro luogo) La Voce di Mantova: Calcio Terza Categoria – Don Bosco forza nove. Agosta: “Confermiamoci nel ritorno”
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Ostiglia, bovini non correttamente identificati: bloccato allevamento e sanzioni per 19.500 euro
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: In fuga col suv dopo tentato colpo, si schiantano contro un’auto: tre feriti, anche un bimbo di 4 anni
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Vendevano biglietti per Palazzo Ducale rincarati del 70% su siti illegali: oscurati i portali e denunciate quattro persone
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Mezzo chilo di tartufo bianco di dubbia provenienza: ristorante rischia maxi multa
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Pericolosi e senza certificazione, sequestrata una montagna di giocattoli per bambini
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Oltre cento tonnellate di sigarette fuorilegge: sequestrata la fabbrica clandestina di tabacchi
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Compra bancale di pellet dal prezzo invitante ma dopo il versamento il venditore scompare: 25enne denunciato per truffa
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Castellini-Cajazzo. Il Mantova stende l’ex Possanzini ed è al terzo posto
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Cappotta con l’auto a notte fonda e finisce nel fossato del Chiese: quarantenne salvo per miracolo
-  SCARTATO (vecchio o senza data) Il Giorno Mantova: Castel d’Ario, pensionato accoltellato: arrestata la compagna di 27 anni per tentato omicidio
+  SCARTATO (altro luogo) MantovaUno: Iran, l’attacco di Stati Uniti e Israele. Tutte le news in diretta
+  [1 testate] La Voce di Mantova: Abc Virtus, dieci anni di solidarietà a suon di peluche.  Teddy Bears strappa ancora sorrisi
   candidati dopo i filtri: 41
-SEZIONE Mantova: 3 articoli su 5
+SEZIONE Mantova: 5 articoli su 5
 FEED ANSA: 39 voci
-FEED Il Post (Telegram): 82 voci
+FEED Il Post (Telegram): 81 voci
 FEED Open: 12 voci
 FEED AGI Cronaca: 20 voci
 FEED il Giornale: 25 voci
 FEED Tgcom24: 30 voci
-  il sito non consente la lettura automatica: https://www.agi.it/cronaca/news/2026-12-31/bologna-rave-party-scontri-40751487/
-  [4 testate] ANSA: Tensioni a Bologna durante lo sgombero di un rave party,  circa 200 identificati e 26 agenti feriti
-  [3 testate] Tgcom24: Bari, anziana uccisa a martellate dal marito: ha confessato
-  [3 testate] Open: Il testo integrale del discorso di fine anno di Sergio Mattarella
-  SCARTATO (altro luogo) Open: Crans-Montana, si dimette il capo dei pompieri: il passo indietro a un anno dalla tragedia
-  il sito non consente la lettura automatica: https://www.agi.it/cronaca/news/2026-12-31/firenze-omicidio-indagini-40749259/
-  [3 testate] ANSA: Cadavere in strada a Firenze, l'ipotesi della morte per botte e strangolamento
-  [3 testate] ANSA: L'allarme di Mattarella: 'Mondo in frantumi e tornano le cannoniere'
-  [3 testate] Open: Un anno dalla strage di Crans-Montana, Meloni alle famiglie delle vittime: «Non siete soli, l’Italia al vostro fianco per verità e giustizia»
-  candidati dopo i filtri: 130
+  SCARTATO (altro luogo) Open: Trump valuta un nuovo attacco contro l’Iran: Israele in stato di «massima allerta», Londra ritira il personale dell’ambasciata
+  il sito non consente la lettura automatica: https://www.agi.it/cronaca/news/2027-01-01/migranti-tunisia-naufragio-morti-40767907/
+  SCARTATO (altro luogo) ANSA: La tragedia di Capodanno, almeno 25 migranti morti al largo della Tunisia
+  [4 testate] Open: Strage di fine anno nel Mediterraneo, un gommone urta una piattaforma petrolifera dismessa e affonda: «Almeno 25 morti»
+  SCARTATO (altro luogo) Open: Trump torna ad attaccare l’Iran. Israele prova a uccidere Khamenei a Mashhad
+  il sito non consente la lettura automatica: https://www.agi.it/cronaca/news/2027-01-01/capodanno-botti-bilancio-feriti-40763318/
+  [2 testate] ANSA: Un petardo gli esplode tra le mani, muore 28enne. A Capodanno 300 feriti
+  il sito non consente la lettura automatica: https://www.agi.it/cronaca/news/2027-01-01/catania-spari-ristorante-suicida-40769205/
+  [3 testate] ANSA: Spara contro un ristorante etnico e ferisce tre stranieri
+  SCARTATO (altro luogo) il Giornale: Trump riapre la guerra all’Iran: attacco con Israele, Teheran risponde
+  [3 testate] Open: Milano, ragazza irlandese circondata e molestata da tre uomini: l’aggressione dopo il concerto di Capodanno in piazza Duomo
+  SCARTATO (altro luogo) ANSA: Trump: 'Abbiamo attaccato l'Iran'. Dubbi sulla sorte di Mojtaba Khamenei. Forti esplosioni a Tel Aviv
+  SCARTATO (altro luogo) ANSA: La tragedia di Capodanno, almeno 25 migranti morti al largo della Tunisia
+  SCARTATO (altro luogo) ANSA: Nuovo affondo di Trump, blocca le auto cinesi e porta al 35% i dazi al Canada
+  il sito non consente la lettura automatica: https://www.agi.it/cronaca/news/2027-01-01/femminicidio-cagliari-40777868/
+  [2 testate] Tgcom24: Cagliari, uomo chiama il 112 e confessa di aver ucciso la moglie: fermato e portato in questura
+  [2 testate] il Giornale: Crans-Montana Opens in new window
+  candidati dopo i filtri: 117
 SEZIONE Italia: 6 articoli su 6
-FEED ANSA Mondo: 28 voci
-FEED BBC World: 37 voci
+FEED ANSA Mondo: 36 voci
+FEED BBC World: 41 voci
 FEED Al Jazeera: 25 voci
 FEED France 24: 24 voci
 FEED DW: 12 voci
 FEED ISPI: 99 voci
-  [3 testate] BBC World: Trump raises US auto tariffs on Canada in trade war escalation
-  [3 testate] BBC World: Trump says US working to get stranded Americans out of Cuba
-  [3 testate] Al Jazeera: Trump signals no imminent Iran strikes as Tehran says it is ‘ready for war’
-ERRORE https://www.france24.com/en/culture/20261231-the-world-ushers-in-2027-with-fireworks-and-festivities: HTTPError: 403 Client Error: Forbidden for url: https://www.france24.com/en/culture/20261231-the-world-ushers-in-2027-with-fireworks-and-festivities
-  SCARTATO (testo non leggibile) BBC World: https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss
-  [2 testate] Al Jazeera: Biggest sporting events of 2027: AFCON, Cricket World Cup and more
-  [2 testate] DW: Pakistan: Dozens killed as Baloch rebels target army post
-  SCARTATO (testo non leggibile) ANSA Mondo: https://www.ansa.it/sito/notizie/mondo/nordamerica/2026/12/31/trump-lee-zeldin-nuovo-ambasciatore-usa-ad-interim-presso-lonu_ea83c501-82af-4b6c-93b9-2cb1a8f51d2a.html
-  [2 testate] Al Jazeera: Nigeria recalls UN ambassador over Cuba remarks
-  candidati dopo i filtri: 84
+ERRORE https://www.france24.com/en/14-killed-in-israeli-strikes-on-gaza: HTTPError: 403 Client Error: Forbidden for url: https://www.france24.com/en/14-killed-in-israeli-strikes-on-gaza
+  [2 testate] ANSA Mondo: Capodanno di sangue a Gaza, 18 uccisi dai raid israeliani
+  [3 testate] Al Jazeera: US-Israel strikes target Iran’s supreme leader and other officials
+ERRORE https://www.france24.com/en/powerful-storm-batters-california: HTTPError: 403 Client Error: Forbidden for url: https://www.france24.com/en/powerful-storm-batters-california
+  [2 testate] BBC World: California's Rose Parade postponed for first time ever over relentless storm
+  SCARTATO (doppione) Al Jazeera: Iran fires missiles after new joint US-Israeli attack
+  [2 testate] BBC World: Kashmir villagers tell BBC they dug for avalanche survivors for days
+  SCARTATO (doppione) Al Jazeera: US and Israel attack Iran again: What we know so far
+ERRORE https://www.france24.com/en/europe/20270101-russia-ukraine-accuse-each-other-violations-fragile-new-year-ceasefire-ends: HTTPError: 403 Client Error: Forbidden for url: https://www.france24.com/en/europe/20270101-russia-ukraine-accuse-each-other-violations-fragile-new-year-ceasefir
+  [2 testate] Al Jazeera: Missile alerts issued across Ukraine after New Year ceasefire ends
+  SCARTATO (doppione) BBC World: Israeli attacks kill 20 Palestinians in Gaza, medics and witnesses say
+  [2 testate] BBC World: 'Every step we take is a victory': One year on from deadly Swiss ski resort fire
+  candidati dopo i filtri: 95
 SEZIONE Mondo: 6 articoli su 6
 FEED RNZ Pacific: 18 voci
-ERRORE Global Voices Caraibi (feed): ConnectTimeout: HTTPSConnectionPool(host='globalvoices.org', port=443): Max retries exceeded with url: /-/world/caribbean/feed/ (Caused by ConnectTimeoutError(<HTTPSC
 FEED Global Voices Caraibi: 15 voci
 FEED Islands Business: 12 voci
 FEED Caribbean National Weekly: 0 voci
 FEED Caribbean National Weekly dalla pagina: 25 voci
-  [1 testate] Islands Business: Fiji Airways cancels Vancouver–Nadi flight, warns of network delays
+  SCARTATO (altro luogo) Caribbean National Weekly: Florida Ushers In 2027 With Historic Leadership, Tax Breaks And New Rules For Residents
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/crime-and-justice/3405813/the-pacific-highway-part-3
+  [1 testate] Islands Business: Fiji begins printing over 850,000 referendum ballot papers
   SCARTATO (altro luogo) Caribbean National Weekly: Miami Carnival Mourns The Passing Of Beloved Carnival Figure Derek ‘Strongy’ Samuels
-  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3389123/pacific-excellence-and-service-recognised-in-ny-honours
-  SCARTATO (altro luogo) Global Voices Caraibi: Preserving the past, shaping the future: Narendra Raj Prasai’s journey through Nepali literature
-  [1 testate] Islands Business: Fiji avoids downgrade in US human trafficking report
-  [1 testate] Caribbean National Weekly: 'We Are Not a Proxy State': Beckles Blasts Kamla Over Cuba Strikes and PNM Warning
-  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3389581/three-pacific-reps-reach-beast-games-top-10
-  [1 testate] Global Voices Caraibi: An uneasy calm inside the Cuban city of Matanzas after US attack
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/crime-and-justice/3405343/the-pacific-highway-part-2
+  SCARTATO (altro luogo) Islands Business: Foreign-funded election campaigners required to disclose donor expectations
   SCARTATO (altro luogo) Caribbean National Weekly: Civil Rights Attorney Benjamin Crump To Headline Lauderhill's MLK Legacy Night In January
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/crime-and-justice/3405340/the-pacific-highway-part-1
+  SCARTATO (testo non leggibile) Islands Business: https://islandsbusiness.com/islands-business/classifieds/trade-mark-cautionary-notice-for-aisin-corporation/
+  [1 testate] Caribbean National Weekly: Bahamas Celebrates The Spirit Of Junkanoo As Valley Boys Edge One Family In Boxing Day Showdown
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3389123/pacific-excellence-and-service-recognised-in-ny-honours
+  SCARTATO (testo non leggibile) Islands Business: https://islandsbusiness.com/islands-business/classifieds/trade-mark-cautionary-notice-for-salesforce-inc/
+  [1 testate] Caribbean National Weekly: Tobago’s Nicole Thomas-Clarke Crowned Caribbean Queen Of Queens In Montserrat
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3389581/three-pacific-reps-reach-beast-games-top-10
+  SCARTATO (testo non leggibile) Islands Business: https://islandsbusiness.com/islands-business/classifieds/trade-mark-cautionary-notice-for-space-exploration-technologies-corp/
   SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3388871/turbulent-26-pacific-sport-year-in-review
-  SCARTATO (altro luogo) Global Voices Caraibi: A community fighting over lithium mining in Portugal is using social media to gain new allies
-  [1 testate] Caribbean National Weekly: Trinidad and Tobago Prime Minister warns Americans to avoid PNM constituencies, sparking fresh political clash in Trinidad and Tobago
-  candidati dopo i filtri: 60
-SEZIONE Mondo lontano: 5 articoli su 5
+  SCARTATO (testo non leggibile) Islands Business: https://islandsbusiness.com/islands-business/classifieds/trade-mark-cautionary-notice-for-zhejiang-geely-holding-group-co-ltd/
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3388707/police-use-of-firearms-under-spotlight-after-fatal-incident-at-american-samoa-prison
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/life/people/celebrity/pene-pati-adds-onzm-to-honours-cabinet-it-s-constantly-a-surprise
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3387014/girlboss-nz-founder-recognised-in-new-year-honours
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3387024/nz-military-officer-recognised-for-work-in-png-credits-regional-teamwork
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3387094/evacuation-orders-lifted-in-hawai-i-after-brush-fire
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3387012/new-year-honour-recognises-a-lifetime-of-social-work-for-pacific-people
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3387013/grateful-to-god-tongan-businessman-humbled-by-new-year-honour
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3383331/inmate-shot-dead-after-reported-american-samoa-prison-incident
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3383515/2026-in-review-the-year-that-was-in-pacific-news
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3383287/hundreds-of-homes-evacuated-as-hawaii-battles-large-brush-fire
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/pacific/3382891/nz-ethnographer-and-filmmaker-works-on-info-flow-to-combat-sorcery-violence-in-png
+  SCARTATO (testo non leggibile) RNZ Pacific: https://www.rnz.co.nz/news/crime-and-justice/3373089/the-pacific-highway-the-global-fight-against-the-cartels
+  candidati dopo i filtri: 43
+SEZIONE Mondo lontano: 3 articoli su 5
 FEED AeroTime: 100 voci
 FEED Simple Flying: 10 voci
 FEED ItaliaVola: 21 voci
 FEED Leeham News: 10 voci
-  [2 testate] ItaliaVola: Qantas è atterrata a Las Vegas
-  [1 testate] AeroTime: King Air crash kills two in Ecuador airport’s second accident in 83 days
-  [1 testate] Simple Flying: The Rolls-Royce Engine Fix That Saves Airlines $450,000 Per Aircraft Every Year
-  [1 testate] ItaliaVola: ITA Airways aumenta l’offerta su Delhi nei prossimi tre mesi
-  [1 testate] AeroTime: US airlines urge Trump to drop proposed 10% tariff on Embraer jets
-  candidati dopo i filtri: 45
+  [1 testate] AeroTime: US President signs ROTOR Act into law nearly two years after DCA midair tragedy
+  [1 testate] Simple Flying: Southwest Airlines Flyer Praises CEO After Cold Email, But Still Faults “Lack Of Empathy"
+  [1 testate] ItaliaVola: Venezia: record con 13 milioni di passeggeri nel 2026
+  [1 testate] AeroTime: Air Europa and AerCap form ‘innovative’ alliance to finance up to 17 A350s
+  [1 testate] Simple Flying: Where Did Delta Air Lines' Boeing 747s Come From?
+  candidati dopo i filtri: 32
 SEZIONE Aviazione: 5 articoli su 5
 FEED BadTaste: 20 voci
 FEED Deadline: 12 voci
 FEED Variety: 10 voci
 FEED The Hollywood Reporter: 10 voci
 FEED Hollywood Reporter TV: 10 voci
-  [1 testate] Variety: Sri Ramakrishna Two-Part Biopic in the Works From ‘Avijatrik’ Director Subhrajit Mitra (EXCLUSIVE)
-  [1 testate] The Hollywood Reporter: ‘Real Housewives’ Star Wendy Osefo’s Husband Says Netflix Should Make a Movie About Their “Story” After Legal Battle
-  [2 testate] Hollywood Reporter TV: Anderson Cooper Loses It When Andy Cohen Suggests Sparring With AI on NYE: “Not Our Friend”
-  [1 testate] BadTaste: Beetlejuice 3 si farà? Dopo 451 milioni di incassi, il futuro del film di Tim Burton ha un nuovo ostacolo
-  [2 testate] Variety: Kiefer Sutherland Charged With Battery and Assault by L.A. City Attorney
-  candidati dopo i filtri: 60
+  [2 testate] The Hollywood Reporter: The Most Anticipated Horror Movies of 2027
+  [3 testate] Hollywood Reporter TV: When and Where to Watch the 2027 Rose Parade and Rose Bowl Game After Historic Weather Delay
+  [1 testate] BadTaste: Forrest Gump, cosa significa il finale: la domanda sull'intelligenza del figlio e il messaggio del film
+  [1 testate] Deadline: Fox 11’s Ross Palombo Interviews Hancock Park Man About Storm, Fails To Recognize He’s Talking To Thomas Lennon
+  [2 testate] Variety: 20 Best Movies New to Streaming in January: ‘Primetime,’ ‘Fjord,’ ‘Hope,’ ‘Buddy,’ ‘Frankenstein: The Reborn Cut’ and More
+  candidati dopo i filtri: 56
 SEZIONE Cinema e serie TV: 5 articoli su 5
 FEED VGC: 10 voci
 FEED Eurogamer: 100 voci
@@ -144,14 +140,14 @@ FEED PC Gamer: 50 voci
 FEED Gematsu: 20 voci
 FEED GamesRadar+: 50 voci
 FEED The Games Machine: 25 voci
-  SCARTATO (a pagamento) GamesRadar+: Ace Combat 8: Wings of Theve succeeds, in part, because it sticks to "three basic concepts" that are "vital to the series"
-  [1 testate] The Games Machine: PlayStation userà i dati degli utenti per addestrare l'IA
-  [1 testate] VGC: Mega Man: Dual Override is giving fans what they wanted, but is it one-and-done?
-  il sito non consente la lettura automatica: https://www.eurogamer.net/gta-6-sales-estimate-65-million-alinea
-  SCARTATO (testo non leggibile) Eurogamer: https://www.eurogamer.net/gta-6-sales-estimate-65-million-alinea
-  il sito non consente la lettura automatica: https://www.rockpapershotgun.com/the-seventh-rps-christmas-cracker-2026
-  [1 testate] Rock Paper Shotgun: The seventh RPS Christmas Cracker 2026
-  candidati dopo i filtri: 44
+  [1 testate] VGC: ‘I’m doing fine’: Toshihiro Nagoshi breaks silence on studio closure, vows to return to his roots
+  il sito non consente la lettura automatica: https://www.eurogamer.net/eurogamer-readers-top-50-best-games-of-2026
+  [1 testate] Eurogamer: Eurogamer readers' top 50 games of 2026 - "I really didn't want to be this basic"
+  il sito non consente la lettura automatica: https://www.rockpapershotgun.com/the-final-rps-christmas-cracker-2026
+  SCARTATO (già uscito) Rock Paper Shotgun: The final RPS Christmas Cracker 2026
+  SCARTATO (doppione) PC Gamer: What we expect to see at CES 2027 – from next-gen Intel and AMD CPUs to stunning new OLED gaming monitors, I'm off to Vegas to cover the lot
+  [1 testate] Gematsu: Games industry New Year 2027 cards and messages
+  candidati dopo i filtri: 28
 SEZIONE Gaming: 3 articoli su 3
 FEED Ars Technica: 20 voci
 FEED MacRumors: 20 voci
@@ -160,17 +156,17 @@ FEED LWN: 15 voci
 FEED Phoronix: 32 voci
 FEED OSnews: 16 voci
 FEED Punto Informatico: 20 voci
-ERRORE https://www.osnews.com/story/147365/the-hurd-moves-to-typed-ipc-adds-initial-support-for-uefi-boot/: HTTPError: 403 Client Error: Forbidden for url: https://www.osnews.com/story/147365/the-hurd-moves-to-typed-ipc-adds-initial-support-for-uefi-boot/
-  [1 testate] OSnews: The Hurd moves to typed IPC, adds initial support for UEFI boot
-  [1 testate] Punto Informatico: A2A conferma il furto di dati, anche quelli bancari
-  [1 testate] MacRumors: How to Turn Your 2026 Photos Into a Movie on iPhone
-  candidati dopo i filtri: 81
+  [1 testate] Punto Informatico: Nuovo sito web? Con l’IA di Hostinger crearlo diventa semplice e conveniente (da 1,99€/mese)
+  [1 testate] MacRumors: Three Apple Stores Temporarily Closing Later This Month
+ERRORE https://www.nytimes.com/2027/01/01/us/stewart-brand-dead.html: HTTPError: 403 Client Error: Forbidden for url: https://www.nytimes.com/2027/01/01/us/stewart-brand-dead.html
+  SCARTATO (testo non leggibile) Hacker News: https://www.nytimes.com/2027/01/01/us/stewart-brand-dead.html
+  [1 testate] LWN: Security updates for Friday
+  candidati dopo i filtri: 53
 SEZIONE Software: 3 articoli su 3
 DAL POST: 8 notizie
-ATLANTE Antigua e Barbuda: mappa sì, scheda no
-ATLANTE Jungholz: mappa sì, scheda no
-ATLANTE Aeroporto di Saba-Juancho E. Yrausquin: mappa sì, scheda sì
-COMPLEANNI: 0 candidati
-COMPLEANNI: 0 scelti, 0 italiani
-COMPLEANNI: 0 candidati
-TOTALE: 41 articoli, 10782 parole, 52 pagine
+ATLANTE Saba (isola): mappa sì, scheda no
+ATLANTE Märket: mappa sì, scheda no
+ATLANTE Aeroporto di Gibilterra: mappa sì, scheda sì
+COMPLEANNI: 783 candidati
+COMPLEANNI: 15 scelti, 5 italiani
+TOTALE: 41 articoli, 10407 parole, 43 pagine
